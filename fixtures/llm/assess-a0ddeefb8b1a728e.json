@@ -1,0 +1,117 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "CHK-GLF-SAF-01",
+            "quote": "N"
+          },
+          {
+            "evidence_id": "N-1.1",
+            "quote": "annual service tag that expired August 2025"
+          },
+          {
+            "evidence_id": "N-1.2",
+            "quote": "Monthly check tag last initialled in June."
+          }
+        ],
+        "reasoning": "The cart barn extinguisher by charger bank A has an expired annual service tag and a monthly check tag last initialled in June. This fails the requirement for current monthly and annual tags. Default severity applies because the extinguisher is present.",
+        "severity": "high",
+        "standard_id": "GLF-SAF-01",
+        "status": "supported",
+        "verify_on_site": false
+      },
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-2.1",
+            "quote": "Floor looked a little dirty near the register."
+          },
+          {
+            "evidence_id": "PR-1",
+            "quote": "spill_wet"
+          }
+        ],
+        "reasoning": "The clarifying answer confirms a wet spill on the floor near the pro shop register, which fails the requirement for guest floors free of spills. Severity stays at default because no slip hazard was recorded.",
+        "severity": "medium",
+        "standard_id": "GLF-CLN-03",
+        "status": "supported",
+        "verify_on_site": true
+      },
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-3.1",
+            "quote": "Men's restroom seemed kind of messy."
+          }
+        ],
+        "reasoning": "The note says the men's restroom seemed messy but does not say what was soiled or missing, or whether the cleaning log was current. More detail is needed to tie it to the standard.",
+        "severity": "medium",
+        "standard_id": "GLF-CLN-01",
+        "status": "needs_clarification",
+        "verify_on_site": true
+      },
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-4.1",
+            "quote": "felt rushed"
+          }
+        ],
+        "reasoning": "The greeting at the bag drop was described as rushed, but no timing was recorded. This standard is judgment-based, so the consultant should decide whether it fails.",
+        "severity": "low",
+        "standard_id": "GLF-GST-01",
+        "status": "flagged_for_judgment",
+        "verify_on_site": true
+      },
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-5.1",
+            "quote": "Parking lot line paint is faded."
+          }
+        ],
+        "reasoning": "Parking lot line paint is faded, so the parking wayfinding is not in good condition. This fails the standard at default severity. Whether the faded paint falls under wayfinding signage is a consultant call.",
+        "severity": "low",
+        "standard_id": "GLF-SIG-02",
+        "status": "supported",
+        "verify_on_site": false
+      },
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-6.1",
+            "quote": "Waited 12 minutes to check in at the pro shop counter"
+          }
+        ],
+        "reasoning": "Check-in took 12 minutes with one staff member and four groups in line, over the 5-minute requirement. Default severity applies.",
+        "severity": "medium",
+        "standard_id": "GLF-OPS-01",
+        "status": "supported",
+        "verify_on_site": false
+      },
+      {
+        "evidence": [
+          {
+            "evidence_id": "P-1",
+            "quote": "no sanitiser bucket visible at the line"
+          }
+        ],
+        "reasoning": "No sanitiser bucket was visible at the grill station line, which fails the sanitiser requirement. Severity is raised because the sanitiser was not present. The prep counter itself was wiped clean.",
+        "severity": "critical",
+        "standard_id": "GLF-CLN-02",
+        "status": "supported",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 5912,
+    "output_tokens": 1127
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Walk-in cooler thermometer read 48F"
+          },
+          {
+            "evidence_id": "N-1.1",
+            "quote": "temperature log has no entries since Saturday"
+          }
+        ],
+        "reasoning": "The walk-in cooler read 48F, above the 41F maximum for cold holding, and the temperature log has no entries since Saturday, so logging every 4 hours was not met. Because a reading is out of range, severity is raised above the default of high to the maximum allowed.",
+        "severity": "critical",
+        "standard_id": "GLF-OPS-02",
+        "status": "supported",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 2380,
+    "output_tokens": 220
+  }
+}

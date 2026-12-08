@@ -1,0 +1,69 @@
+{
+  "fetched_at": "2026-12-08T23:07:17.628418+00:00",
+  "id": "ChIJidBnzN4f9YgR1h0vjjRg_10",
+  "rating": 4,
+  "googleMapsUri": "https://maps.google.com/?cid=6773238143428533718&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "userRatingCount": 382,
+  "displayName": {
+    "text": "Wolf Creek Golf Club",
+    "languageCode": "en"
+  },
+  "synthetic_note": "SYNTHETIC: invented for the demo because Google returned no individual reviews for this place. Not written by real guests. Shown in the app only with a 'synthetic' badge.",
+  "reviews": [
+    {
+      "rating": 2,
+      "text": {
+        "text": "Waited almost 15 minutes to check in for our tee time. One person at the counter and the line out the door.",
+        "languageCode": "en"
+      },
+      "publishTime": "2026-11-22T15:10:00Z",
+      "authorAttribution": {
+        "displayName": "Synthetic reviewer 1"
+      }
+    },
+    {
+      "rating": 2,
+      "text": {
+        "text": "Check-in was slow again, we nearly missed our tee time. Course itself was fine.",
+        "languageCode": "en"
+      },
+      "publishTime": "2026-10-30T13:00:00Z",
+      "authorAttribution": {
+        "displayName": "Synthetic reviewer 2"
+      }
+    },
+    {
+      "rating": 3,
+      "text": {
+        "text": "Nice course, but the men's restroom by the clubhouse needed attention.",
+        "languageCode": "en"
+      },
+      "publishTime": "2026-11-05T18:30:00Z",
+      "authorAttribution": {
+        "displayName": "Synthetic reviewer 3"
+      }
+    },
+    {
+      "rating": 5,
+      "text": {
+        "text": "Greens were in great shape and the grill burger was good.",
+        "languageCode": "en"
+      },
+      "publishTime": "2026-11-15T20:00:00Z",
+      "authorAttribution": {
+        "displayName": "Synthetic reviewer 4"
+      }
+    },
+    {
+      "rating": 1,
+      "text": {
+        "text": "Cart we got had a dead battery and nobody came for 20 minutes.",
+        "languageCode": "en"
+      },
+      "publishTime": "2026-06-02T16:00:00Z",
+      "authorAttribution": {
+        "displayName": "Synthetic reviewer 5"
+      }
+    }
+  ]
+}

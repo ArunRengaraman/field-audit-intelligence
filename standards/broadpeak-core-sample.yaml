@@ -1,0 +1,268 @@
+# SAMPLE standards authored for this POC, not BroadPeak's real brand standards.
+# Core standards shared by every brand in the sample portfolio.
+brand: broadpeak-core-sample
+version: 2026.12-sample.1
+categories: [cleanliness, safety, signage, operating_procedures]
+standards:
+  - id: GLF-CLN-01
+    category: cleanliness
+    zones: [restrooms]
+    title: Restrooms clean, stocked and odour-free
+    requirement: Restrooms are clean, fully stocked (soap, paper, towels) and free of odour; cleaning log signed within the last 2 hours.
+    measurable_criteria:
+      - {key: condition, options: [clean, soiled_fixtures, floor_debris, odour]}
+      - {key: stock, options: [fully_stocked, item_missing]}
+      - {key: log_current, options: ["yes", "no"]}
+    failure_when: "condition != clean or stock == item_missing or log_current == no"
+    escalate_when: null
+    objective: true
+    default_severity: medium
+    severity_range: [low, high]
+    remediation_window: {low: 60d, medium: 30d, high: 7d}
+    evidence_required: which restroom + what was soiled or missing
+    examples:
+      pass: "Men's room spotless, stocked, log signed 40 min ago."
+      fail: "Women's room out of paper towels, log last signed at 7am."
+      ambiguous: "Restroom could be cleaner."
+
+  - id: GLF-CLN-02
+    category: cleanliness
+    zones: [food_beverage]
+    title: Food-contact surfaces and prep areas sanitised
+    requirement: Food-contact surfaces are visibly clean and sanitiser buckets are at the posted concentration.
+    measurable_criteria:
+      - {key: surface, options: [clean, food_residue, sticky_or_greasy]}
+      - {key: sanitiser, options: [in_range, out_of_range, not_present]}
+    failure_when: "surface != clean or sanitiser != in_range"
+    escalate_when: "sanitiser == not_present"
+    objective: true
+    default_severity: high
+    severity_range: [medium, critical]
+    remediation_window: {medium: 30d, high: 7d}
+    evidence_required: which surface + test-strip result if taken
+    examples:
+      pass: "Prep line wiped, sanitiser strip read 200ppm."
+      fail: "No sanitiser bucket at grill station."
+      ambiguous: "Kitchen looked a bit messy."
+
+  - id: GLF-CLN-03
+    category: cleanliness
+    zones: [pro_shop, clubhouse]
+    title: Guest-facing floors clean and hazard-free
+    requirement: Floors in guest areas are free of loose debris, spills and visible buildup.
+    measurable_criteria:
+      - {key: debris_type, options: [none, loose_debris, spill_wet, stains_buildup, scuffs_only]}
+      - {key: slip_hazard, options: ["yes", "no"]}
+      - {key: extent, options: [isolated_spot, multiple_spots, widespread]}
+    failure_when: "debris_type in [loose_debris, spill_wet, stains_buildup]"
+    escalate_when: "slip_hazard == yes"
+    objective: true
+    default_severity: medium
+    severity_range: [low, high]
+    remediation_window: {medium: 30d, high: 7d, low: 60d}
+    evidence_required: location + type of soiling
+    examples:
+      pass: "Floor swept, no marks."
+      fail: "Spilled soda by register, sticky, not coned."
+      ambiguous: "Floor looked a little dirty."
+
+  - id: GLF-CLN-04
+    category: cleanliness
+    zones: [food_beverage, clubhouse]
+    title: Dining tables and seating reset between guests
+    requirement: Tables are cleared and wiped within 5 minutes of guests leaving; seating free of crumbs and spills.
+    measurable_criteria:
+      - {key: uncleared_tables, options: ["0", "1-2", "3+"]}
+      - {key: minutes_waiting, options: [under_5, "5_to_15", over_15]}
+    failure_when: "uncleared_tables != 0 and minutes_waiting != under_5"
+    escalate_when: null
+    objective: true
+    default_severity: low
+    severity_range: [low, medium]
+    remediation_window: {low: 60d, medium: 30d}
+    evidence_required: count of uncleared tables + how long
+    examples:
+      pass: "All tables reset."
+      fail: "Three tables uncleared for 20 minutes after lunch rush."
+      ambiguous: "Grill room tables not great."
+
+  - id: GLF-SAF-01
+    category: safety
+    zones: [clubhouse, pro_shop, food_beverage, cart_barn]
+    title: Fire extinguishers present, accessible and in date
+    requirement: Each posted extinguisher location has an unobstructed extinguisher with a monthly check tag dated within 31 days and an annual service within 12 months.
+    measurable_criteria:
+      - {key: present, options: ["yes", "no"]}
+      - {key: obstructed, options: ["yes", "no"]}
+      - {key: tag_status, options: [current, monthly_overdue, annual_overdue, no_tag]}
+    failure_when: "present == no or obstructed == yes or tag_status != current"
+    escalate_when: "present == no"
+    objective: true
+    default_severity: high
+    severity_range: [high, critical]
+    remediation_window: {high: 7d, critical: 72h}
+    evidence_required: location + tag date or what is missing
+    examples:
+      pass: "Pro shop extinguisher tagged 11/20, clear access."
+      fail: "Cart barn extinguisher annual tag expired Aug 2025."
+      ambiguous: "Extinguishers seemed fine."
+
+  - id: GLF-SAF-02
+    category: safety
+    zones: [clubhouse, food_beverage, cart_barn]
+    title: Emergency exits clear and illuminated
+    requirement: Every emergency exit is unobstructed, unlocked from the inside during operating hours, and its exit sign is lit.
+    measurable_criteria:
+      - {key: obstructed, options: ["yes", "no"]}
+      - {key: locked, options: ["yes", "no"]}
+      - {key: sign_lit, options: ["yes", "no"]}
+    failure_when: "obstructed == yes or locked == yes or sign_lit == no"
+    escalate_when: "obstructed == yes or locked == yes"
+    objective: true
+    default_severity: high
+    severity_range: [medium, critical]
+    remediation_window: {medium: 30d, high: 7d, critical: 72h}
+    evidence_required: which exit + what is wrong
+    examples:
+      pass: "All four exits clear and lit."
+      fail: "Kitchen rear exit blocked by stacked chairs."
+      ambiguous: "Back hallway was cluttered."
+
+  - id: GLF-SAF-03
+    category: safety
+    zones: [clubhouse, food_beverage, pro_shop]
+    title: First-aid kit and AED available and checked
+    requirement: A stocked first-aid kit and an AED with a passing self-test indicator are accessible, with a check log signed in the last 30 days.
+    measurable_criteria:
+      - {key: aed_indicator, options: [ok, fault, not_found]}
+      - {key: kit_stocked, options: ["yes", "no"]}
+      - {key: log_current, options: ["yes", "no"]}
+    failure_when: "aed_indicator != ok or kit_stocked == no or log_current == no"
+    escalate_when: "aed_indicator != ok"
+    objective: true
+    default_severity: high
+    severity_range: [medium, critical]
+    remediation_window: {medium: 30d, high: 7d, critical: 72h}
+    evidence_required: indicator state + log date
+    examples:
+      pass: "AED green, kit full, log 11/30."
+      fail: "AED showing red service light."
+      ambiguous: "Didn't see the AED."
+
+  - id: GLF-SIG-01
+    category: signage
+    zones: [pro_shop, clubhouse]
+    title: Required policies posted at point of sale
+    requirement: Rain-check, refund and dress-code policies are posted at each point of sale and match the current brand template.
+    measurable_criteria:
+      - {key: posted, options: [all, some_missing, none]}
+      - {key: current_template, options: ["yes", "no"]}
+    failure_when: "posted != all or current_template == no"
+    escalate_when: null
+    objective: true
+    default_severity: low
+    severity_range: [low, medium]
+    remediation_window: {low: 60d, medium: 30d}
+    evidence_required: which policy missing or outdated
+    examples:
+      pass: "All three policies posted on 2026 template."
+      fail: "No rain-check policy at register."
+      ambiguous: "Signage at register is a bit old."
+
+  - id: GLF-SIG-02
+    category: signage
+    zones: [entrance_signage, course]
+    title: Wayfinding and entrance signage legible and intact
+    requirement: Entrance, parking and course wayfinding signs are present, legible from 30 feet and undamaged.
+    measurable_criteria:
+      - {key: condition, options: [good, faded, damaged, missing]}
+    failure_when: "condition != good"
+    escalate_when: null
+    objective: true
+    default_severity: low
+    severity_range: [low, medium]
+    remediation_window: {low: 60d, medium: 30d}
+    evidence_required: which sign + condition
+    examples:
+      pass: "Entrance monument sign clean and lit."
+      fail: "Hole 7 directional sign snapped off."
+      ambiguous: "Some signs could be refreshed."
+
+  - id: GLF-SIG-03
+    category: signage
+    zones: [course, entrance_signage]
+    title: Lightning and weather safety signage posted
+    requirement: Lightning safety procedure and shelter locations are posted at the first tee, the turn and the clubhouse entrance.
+    measurable_criteria:
+      - {key: locations_posted, options: [all_three, some, none]}
+    failure_when: "locations_posted != all_three"
+    escalate_when: "locations_posted == none"
+    objective: true
+    default_severity: medium
+    severity_range: [medium, high]
+    remediation_window: {medium: 30d, high: 7d}
+    evidence_required: which locations lack the sign
+    examples:
+      pass: "Posted at 1st tee, turn, entrance."
+      fail: "No lightning signage anywhere on the front nine."
+      ambiguous: "Weather signs?"
+
+  - id: GLF-OPS-01
+    category: operating_procedures
+    zones: [pro_shop]
+    title: Tee-time check-in completed within 5 minutes
+    requirement: Guests are checked in within 5 minutes of arriving at the counter during the observation window.
+    measurable_criteria:
+      - {key: observed_wait, options: [under_5, "5_to_10", over_10]}
+      - {key: guests_observed, options: ["1-2", "3-5", "6+"]}
+    failure_when: "observed_wait != under_5"
+    escalate_when: null
+    objective: true
+    default_severity: medium
+    severity_range: [low, medium]
+    remediation_window: {low: 60d, medium: 30d}
+    evidence_required: observed wait time + number of guests
+    examples:
+      pass: "Five groups checked in, longest wait 3 min."
+      fail: "Waited 12 minutes, one staff on counter."
+      ambiguous: "Check-in felt slow."
+
+  - id: GLF-OPS-02
+    category: operating_procedures
+    zones: [food_beverage]
+    title: Food temperature logs completed
+    requirement: Hot and cold holding temperatures are logged every 4 hours and readings are within code (hot ≥ 135°F, cold ≤ 41°F).
+    measurable_criteria:
+      - {key: log_complete, options: ["yes", "gaps"]}
+      - {key: readings_in_range, options: ["yes", "no", not_checked]}
+    failure_when: "log_complete == gaps or readings_in_range == no"
+    escalate_when: "readings_in_range == no"
+    objective: true
+    default_severity: high
+    severity_range: [medium, critical]
+    remediation_window: {medium: 30d, high: 7d, critical: 72h}
+    evidence_required: log gap times or out-of-range reading
+    examples:
+      pass: "Log complete, walk-in 38°F."
+      fail: "No temperature entries since Saturday."
+      ambiguous: "Not sure the logs are being kept."
+
+  - id: GLF-OPS-03
+    category: operating_procedures
+    zones: [pro_shop, food_beverage]
+    title: Cash handling and register procedures followed
+    requirement: Registers are closed when unattended, drawers counted at shift change, and refunds require a manager code.
+    measurable_criteria:
+      - {key: unattended_open, options: ["yes", "no"]}
+      - {key: shift_count_logged, options: ["yes", "no"]}
+    failure_when: "unattended_open == yes or shift_count_logged == no"
+    escalate_when: null
+    objective: true
+    default_severity: medium
+    severity_range: [low, high]
+    remediation_window: {low: 60d, medium: 30d, high: 7d}
+    evidence_required: what was observed + when
+    examples:
+      pass: "Drawer counted 11:00, register locked on break."
+      fail: "Register left open with no staff for ~5 min."
+      ambiguous: "Register area seemed loose."

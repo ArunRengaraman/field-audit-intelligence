@@ -1,0 +1,9 @@
+{
+  "places": [
+    {
+      "id": "ChIJtest-wolf-creek",
+      "displayName": {"text": "Wolf Creek Golf Club", "languageCode": "en"},
+      "formattedAddress": "3000 Union Rd SW, Atlanta, GA 30331, USA"
+    }
+  ]
+}

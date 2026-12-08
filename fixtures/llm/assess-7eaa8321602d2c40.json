@@ -1,0 +1,31 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "CHK-GLF-CLN-01",
+            "quote": "Y"
+          },
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Women's restroom out of paper towels and the cleaning log was last signed at 7am."
+          }
+        ],
+        "reasoning": "The checklist marks restrooms as compliant, but the note says the women's restroom was out of paper towels and the cleaning log was last signed at 7am. Both would fail the requirement for full stock and a log signed within 2 hours, so the evidence conflicts and needs consultant review. Severity stays at the default of medium.",
+        "severity": "medium",
+        "standard_id": "GLF-CLN-01",
+        "status": "flagged_for_judgment",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 740,
+    "output_tokens": 252
+  }
+}

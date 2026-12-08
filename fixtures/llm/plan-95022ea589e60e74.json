@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Clean and dry the floor near the pro shop register right away, and place a wet floor sign until the surface is fully dry. Add a floor check of the register area to the opening and hourly walk-through checklist so spills and visible dirt are caught and cleaned quickly. Brief the register team on how to report and respond to a spill, including where the mop, towels and wet floor signs are kept.",
+        "why_it_matters": "Keeping guest-area floors free of spills and buildup helps prevent slips and gives every guest the same clean, welcoming experience at the pro shop."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 696,
+    "input_tokens": 205,
+    "output_tokens": 207
+  }
+}

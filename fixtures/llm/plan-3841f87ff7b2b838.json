@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Repaint the faded parking lot lines so each space and any directional markings are clearly visible from at least 30 feet. Walk the parking area after repainting and confirm that entrance and course wayfinding signs there are also present, legible and undamaged.",
+        "why_it_matters": "Clear parking markings and wayfinding help guests park safely, find the entrance and course easily, and see a consistent brand experience from the moment they arrive."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 696,
+    "input_tokens": 198,
+    "output_tokens": 164
+  }
+}

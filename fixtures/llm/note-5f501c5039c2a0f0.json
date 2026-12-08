@@ -1,0 +1,36 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "candidate_standard_ids": [
+      "GLF-CLN-02"
+    ],
+    "hedges": [],
+    "probe": {
+      "evidence_id": "P-1",
+      "options": [
+        {
+          "answer": "No bucket present (sanitiser not_present)",
+          "outcome": "Escalated: high-severity sanitiser finding"
+        },
+        {
+          "answer": "Bucket present, reads out of range",
+          "outcome": "High: sanitiser out-of-range finding"
+        },
+        {
+          "answer": "Bucket present and reads in range",
+          "outcome": "Surface clean; no sanitiser finding"
+        }
+      ],
+      "question": "Is there a sanitiser bucket at the grill line, and was a strip read taken?",
+      "standard_id": "GLF-CLN-02",
+      "why": "A missing sanitiser bucket escalates the finding (High), while an in-range reading would clear the sanitiser criterion."
+    }
+  },
+  "stage": "note",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1394,
+    "input_tokens": 2375,
+    "output_tokens": 269
+  }
+}

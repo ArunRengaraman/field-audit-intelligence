@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "candidate_standard_ids": [
+      "GLF-CLN-03"
+    ],
+    "hedges": [
+      "looked a little dirty"
+    ],
+    "probe": {
+      "evidence_id": "N-2.1",
+      "options": [
+        {
+          "answer": "spill_wet",
+          "outcome": "Medium: cleanliness finding; High if slip hazard"
+        },
+        {
+          "answer": "loose_debris",
+          "outcome": "Medium: cleanliness finding"
+        },
+        {
+          "answer": "stains_buildup",
+          "outcome": "Medium: cleanliness finding"
+        },
+        {
+          "answer": "scuffs_only",
+          "outcome": "Not a violation"
+        }
+      ],
+      "question": "Near the register: loose debris, a wet spill, stains, or only scuffs?",
+      "standard_id": "GLF-CLN-03",
+      "why": "Debris, spill or buildup is a cleanliness finding (Medium, or High if a slip hazard), while scuffs only are not a violation."
+    }
+  },
+  "stage": "note",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1394,
+    "input_tokens": 2275,
+    "output_tokens": 286
+  }
+}

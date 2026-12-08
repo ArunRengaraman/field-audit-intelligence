@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Floor looked a little dirty near the register."
+          }
+        ],
+        "reasoning": "The note says the floor near the register looked a little dirty, but it does not say what kind of soiling was present (loose debris, a spill or buildup) or whether it was a slip hazard. Without that, it cannot be confirmed that the floor fails the standard, so the default severity is kept.",
+        "severity": "medium",
+        "standard_id": "GLF-CLN-03",
+        "status": "needs_clarification",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 2280,
+    "output_tokens": 191
+  }
+}

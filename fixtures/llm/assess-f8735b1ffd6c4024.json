@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.2",
+            "quote": "Emergency exit by the kitchen is blocked by stacked chairs."
+          }
+        ],
+        "reasoning": "The kitchen emergency exit is blocked by stacked chairs, which fails the requirement that every emergency exit be unobstructed. The default severity is high; it is not raised further because the escalation condition is already reflected in the allowed range and no other factors (such as a locked door) were recorded.",
+        "severity": "high",
+        "standard_id": "GLF-SAF-02",
+        "status": "supported",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 2150,
+    "output_tokens": 199
+  }
+}

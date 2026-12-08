@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "P-1",
+            "quote": "grill station has no sanitiser bucket anywhere on the line"
+          }
+        ],
+        "reasoning": "The photo shows no sanitiser bucket at the grill station, so sanitiser is not present, which fails the requirement for sanitiser at the posted concentration. Because the sanitiser is absent, severity is raised above the default of high to critical.",
+        "severity": "critical",
+        "standard_id": "GLF-CLN-02",
+        "status": "supported",
+        "verify_on_site": false
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 2373,
+    "output_tokens": 180
+  }
+}

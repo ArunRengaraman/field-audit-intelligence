@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Deep pothole on the downhill cart path curve by 14 tee; a cart could tip there."
+          }
+        ],
+        "reasoning": "The note records a deep pothole on the cart path by 14 tee, which fails the requirement that paths have no potholes. Because the consultant states a cart could tip there, the escalation condition is met and severity is raised above the default of medium.",
+        "severity": "high",
+        "standard_id": "GLF-CRS-03",
+        "status": "supported",
+        "verify_on_site": false
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 1629,
+    "output_tokens": 187
+  }
+}

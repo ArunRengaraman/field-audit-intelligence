@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "candidate_standard_ids": [
+      "GLF-GST-01"
+    ],
+    "hedges": [
+      "felt rushed"
+    ],
+    "probe": {
+      "evidence_id": "N-4.1",
+      "options": [
+        {
+          "answer": "yes_warm",
+          "outcome": "Not a violation"
+        },
+        {
+          "answer": "yes_but_rushed_or_curt",
+          "outcome": "Low: greeting tone finding"
+        },
+        {
+          "answer": "no_over_30s",
+          "outcome": "Low: acknowledgement timing finding"
+        }
+      ],
+      "question": "At the bag drop, was the guest acknowledged within 30 seconds?",
+      "standard_id": "GLF-GST-01",
+      "why": "A greeting acknowledged late or delivered curtly fails the standard (Low), while a warm, timely greeting is not a violation."
+    }
+  },
+  "stage": "note",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1394,
+    "input_tokens": 833,
+    "output_tokens": 246
+  }
+}

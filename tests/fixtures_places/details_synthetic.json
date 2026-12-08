@@ -1,0 +1,12 @@
+{
+  "id": "ChIJtest-wolf-creek",
+  "displayName": {"text": "Wolf Creek Golf Club", "languageCode": "en"},
+  "reviews": [
+    {
+      "rating": 1,
+      "text": {"text": "Synthetic: slow check-in.", "languageCode": "en"},
+      "authorAttribution": {"displayName": "Synthetic Guest"},
+      "publishTime": "2026-11-20T10:00:00Z"
+    }
+  ]
+}

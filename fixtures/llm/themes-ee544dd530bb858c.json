@@ -1,0 +1,29 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "themes": [
+      {
+        "category": "operating_procedures",
+        "review_ids": [
+          "REV-1",
+          "REV-2"
+        ],
+        "theme": "Slow check-in at the pro shop"
+      },
+      {
+        "category": "cleanliness",
+        "review_ids": [
+          "REV-3"
+        ],
+        "theme": "Men's restroom by clubhouse needed attention"
+      }
+    ]
+  },
+  "stage": "themes",
+  "usage": {
+    "cache_creation_input_tokens": 721,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 216,
+    "output_tokens": 104
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Floor looked a little dirty near the register."
+          },
+          {
+            "evidence_id": "PR-1",
+            "quote": "spill_wet"
+          }
+        ],
+        "reasoning": "The pro shop floor near the register was recorded as a wet spill, which fails the requirement that guest-area floors be free of spills. No evidence says whether it was a slip hazard, so severity stays at the default of medium.",
+        "severity": "medium",
+        "standard_id": "GLF-CLN-03",
+        "status": "supported",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 2345,
+    "output_tokens": 192
+  }
+}

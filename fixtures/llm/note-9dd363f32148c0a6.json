@@ -1,0 +1,34 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "candidate_standard_ids": [
+      "GLF-GST-01"
+    ],
+    "hedges": [
+      "felt rushed"
+    ],
+    "probe": {
+      "evidence_id": "N-1.1",
+      "options": [
+        {
+          "answer": "yes",
+          "outcome": "Not a violation on timing; tone finding may still apply"
+        },
+        {
+          "answer": "no",
+          "outcome": "Low: greeting standard failed (acknowledgement timing)"
+        }
+      ],
+      "question": "Was the guest acknowledged within 30 seconds of reaching the counter?",
+      "standard_id": "GLF-GST-01",
+      "why": "A late acknowledgement fails the standard (Low), while a timely one leaves only the tone observation, which is not a clear failure."
+    }
+  },
+  "stage": "note",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1394,
+    "input_tokens": 2286,
+    "output_tokens": 220
+  }
+}

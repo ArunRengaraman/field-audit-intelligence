@@ -1,0 +1,25 @@
+{
+  "id": "ChIJtest-wolf-creek",
+  "displayName": {"text": "Wolf Creek Golf Club", "languageCode": "en"},
+  "rating": 4.1,
+  "userRatingCount": 812,
+  "googleMapsUri": "https://maps.google.com/?cid=1",
+  "reviews": [
+    {
+      "name": "places/ChIJtest-wolf-creek/reviews/a",
+      "relativePublishTimeDescription": "a month ago",
+      "rating": 2,
+      "text": {"text": "Greens were rough and the pro shop was messy.", "languageCode": "en"},
+      "originalText": {"text": "Greens were rough and the pro shop was messy.", "languageCode": "en"},
+      "authorAttribution": {"displayName": "Test Guest A", "uri": "https://example.test/a", "photoUri": "https://example.test/a.png"},
+      "publishTime": "2026-11-01T14:22:11.123456Z"
+    },
+    {
+      "name": "places/ChIJtest-wolf-creek/reviews/b",
+      "relativePublishTimeDescription": "a year ago",
+      "rating": 5,
+      "authorAttribution": {"displayName": "Test Guest B"},
+      "publishTime": "2025-10-03T09:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "candidate_standard_ids": [
+      "GLF-OPS-01"
+    ],
+    "hedges": [
+      "about"
+    ],
+    "probe": {
+      "evidence_id": "N-1.1",
+      "options": [
+        {
+          "answer": "under_5",
+          "outcome": "Not a violation"
+        },
+        {
+          "answer": "5_to_10",
+          "outcome": "Medium: check-in exceeded 5 minutes"
+        },
+        {
+          "answer": "over_10",
+          "outcome": "Medium: check-in exceeded 5 minutes"
+        }
+      ],
+      "question": "How many guests were observed waiting, and what was the longest wait?",
+      "standard_id": "GLF-OPS-01",
+      "why": "A wait under 5 minutes is not a violation, while 5 to 10 or over 10 minutes both fail the standard at medium severity; the note's \"about 12 minutes\" is already a fail, so this probe may not change the outcome."
+    }
+  },
+  "stage": "note",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1394,
+    "input_tokens": 2282,
+    "output_tokens": 272
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "links": [
+      {
+        "finding_id": 6,
+        "link_type": "corroborates",
+        "rationale": "Both concern the operating procedure for checking guests in at the pro shop, with finding 6 covering tee-time check-in timing.",
+        "theme_index": 0
+      },
+      {
+        "finding_id": 3,
+        "link_type": "related_category",
+        "rationale": "The theme is about a clubhouse men's restroom needing attention, and finding 3 covers restroom cleanliness, but it does not address that specific restroom or the reported issue.",
+        "theme_index": 1
+      }
+    ]
+  },
+  "stage": "link",
+  "usage": {
+    "cache_creation_input_tokens": 785,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 309,
+    "output_tokens": 173
+  }
+}

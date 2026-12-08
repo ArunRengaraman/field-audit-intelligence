@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Schedule a second team member at the pro shop counter during peak tee-time arrival periods so that a line of several groups can be checked in at once. Give the team a simple check-in routine (confirm name, tee time, players, payment and cart in one pass) and have them practice it so each check-in is completed within 5 minutes. Ask the counter team to call for backup whenever more than two groups are waiting.",
+        "why_it_matters": "Prompt check-in keeps guests on schedule for their tee time and gives every location a welcoming, consistent start to the round."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 696,
+    "input_tokens": 179,
+    "output_tokens": 202
+  }
+}

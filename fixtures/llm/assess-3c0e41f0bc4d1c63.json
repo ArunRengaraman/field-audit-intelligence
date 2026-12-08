@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Check-in took about 12 minutes with a single person working the counter."
+          }
+        ],
+        "reasoning": "The note records a check-in of about 12 minutes at the counter, which exceeds the 5-minute requirement. The number of guests observed is not stated, and the standard needs it, so this needs clarification before it is confirmed as a failure.",
+        "severity": "medium",
+        "standard_id": "GLF-OPS-01",
+        "status": "needs_clarification",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 2287,
+    "output_tokens": 183
+  }
+}

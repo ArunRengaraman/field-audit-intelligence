@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Audit Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <div id="demo-banner" class="demo-banner" hidden>Demo mode — replaying a recorded sample visit (no API keys)</div>
+  <header class="site-header">
+    <div class="brand">
+      <a href="#/" class="brand-name">Field Audit Intelligence</a>
+      <span class="brand-sub">Sample standards — not BroadPeak's real brand standards</span>
+    </div>
+    <nav class="site-nav no-print" aria-label="Main">
+      <a href="#/">New visit</a>
+    </nav>
+  </header>
+  <main id="app" tabindex="-1" aria-live="polite">
+    <p class="muted">Loading…</p>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

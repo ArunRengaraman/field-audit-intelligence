@@ -1,0 +1,188 @@
+# SAMPLE standards authored for this POC, not BroadPeak's real brand standards.
+# Golf-property overlay: added on top of the core set for golf clubs such as Wolf Creek.
+brand: broadpeak-golf-sample
+version: 2026.12-sample.1
+overlay_of: broadpeak-core-sample
+categories: [course_conditions, cart_fleet, guest_service]
+standards:
+  - id: GLF-CRS-01
+    category: course_conditions
+    zones: [course]
+    title: Greens and tees maintained to brand playing standard
+    requirement: Greens are cut, rolled and free of unrepaired ball marks; tee boxes are level with divots filled; cups changed daily.
+    measurable_criteria:
+      - {key: greens, options: [good, unrepaired_marks, uneven_or_bare]}
+      - {key: tees, options: [good, divots_unfilled, uneven]}
+    failure_when: "greens != good or tees != good"
+    escalate_when: null
+    objective: true
+    default_severity: medium
+    severity_range: [low, high]
+    remediation_window: {low: 60d, medium: 30d, high: 7d}
+    evidence_required: which holes + what condition
+    examples:
+      pass: "Greens rolling true on 1-9."
+      fail: "Bare patches on greens 4 and 11."
+      ambiguous: "Course is a bit rough."
+
+  - id: GLF-CRS-02
+    category: course_conditions
+    zones: [course]
+    title: Bunkers raked and drainage functional
+    requirement: Bunkers are raked daily with rakes present; no standing water 24 hours after rain.
+    measurable_criteria:
+      - {key: raked, options: ["yes", "no"]}
+      - {key: standing_water, options: ["yes", "no"]}
+    failure_when: "raked == no or standing_water == yes"
+    escalate_when: null
+    objective: true
+    default_severity: low
+    severity_range: [low, medium]
+    remediation_window: {low: 60d, medium: 30d}
+    evidence_required: which bunkers / holes
+    examples:
+      pass: "All bunkers raked this morning."
+      fail: "Standing water in fairway bunker on 9, no rain for 3 days."
+      ambiguous: "Bunkers not great."
+
+  - id: GLF-CRS-03
+    category: course_conditions
+    zones: [course]
+    title: Cart paths safe and free of hazards
+    requirement: Cart paths have no potholes, broken edges or debris that could tip a cart or trip a walker.
+    measurable_criteria:
+      - {key: hazard, options: [none, pothole, broken_edge, debris]}
+      - {key: severity_estimate, options: [cosmetic, could_cause_tip_or_trip]}
+    failure_when: "hazard != none"
+    escalate_when: "severity_estimate == could_cause_tip_or_trip"
+    objective: true
+    default_severity: medium
+    severity_range: [medium, critical]
+    remediation_window: {medium: 30d, high: 7d, critical: 72h}
+    evidence_required: location + hazard type
+    examples:
+      pass: "Paths smooth throughout."
+      fail: "Deep pothole on the downhill curve by 14 tee."
+      ambiguous: "Paths a bit bumpy."
+
+  - id: GLF-CRT-01
+    category: cart_fleet
+    zones: [cart_barn]
+    title: Carts clean, charged and roadworthy
+    requirement: Carts sent out are clean, charged above 80%, with working brakes and horn; out-of-service carts are tagged.
+    measurable_criteria:
+      - {key: clean, options: ["yes", "no"]}
+      - {key: charge_ok, options: ["yes", "no"]}
+      - {key: brakes_ok, options: ["yes", "no", not_tested]}
+      - {key: untagged_defects, options: ["yes", "no"]}
+    failure_when: "clean == no or charge_ok == no or brakes_ok == no or untagged_defects == yes"
+    escalate_when: "brakes_ok == no"
+    objective: true
+    default_severity: medium
+    severity_range: [low, critical]
+    remediation_window: {low: 60d, medium: 30d, high: 7d, critical: 72h}
+    evidence_required: cart number(s) + defect
+    examples:
+      pass: "Spot-checked 6 carts, all good."
+      fail: "Cart 23 in rotation with brake pedal sinking to floor."
+      ambiguous: "Fleet looks tired."
+
+  - id: GLF-CRT-02
+    category: cart_fleet
+    zones: [cart_barn]
+    title: Charging area safe and ventilated
+    requirement: Battery charging area is ventilated, cords are undamaged, and no combustibles are stored within 3 feet of chargers.
+    measurable_criteria:
+      - {key: cords, options: [good, frayed_or_damaged]}
+      - {key: combustibles_nearby, options: ["yes", "no"]}
+    failure_when: "cords != good or combustibles_nearby == yes"
+    escalate_when: "cords == frayed_or_damaged"
+    objective: true
+    default_severity: high
+    severity_range: [medium, critical]
+    remediation_window: {medium: 30d, high: 7d, critical: 72h}
+    evidence_required: what + where
+    examples:
+      pass: "Chargers clear, fans running."
+      fail: "Cardboard boxes stacked against charger bank B."
+      ambiguous: "Barn is cluttered."
+
+  - id: GLF-GST-01
+    category: guest_service
+    zones: [pro_shop, entrance_signage, clubhouse]
+    title: Guests greeted warmly on arrival
+    requirement: Guests are acknowledged within 30 seconds at the bag drop and counter with a friendly, unhurried greeting.
+    measurable_criteria:
+      - {key: acknowledged_within_30s, options: ["yes", "no"]}
+      - {key: tone, options: [warm, neutral, rushed_or_curt]}
+    failure_when: "acknowledged_within_30s == no or tone == rushed_or_curt"
+    escalate_when: null
+    objective: false
+    default_severity: low
+    severity_range: [low, medium]
+    remediation_window: {low: 60d, medium: 30d}
+    evidence_required: what was said/done + timing
+    examples:
+      pass: "Bag drop attendant greeted by name, offered water."
+      fail: "No acknowledgement for over a minute at the counter."
+      ambiguous: "Greeting felt rushed."
+
+  - id: GLF-GST-02
+    category: guest_service
+    zones: [food_beverage]
+    title: Food and beverage service timing
+    requirement: Turn orders are ready within 10 minutes; table service orders acknowledged within 2 minutes.
+    measurable_criteria:
+      - {key: turn_wait, options: [under_10, "10_to_20", over_20, not_observed]}
+      - {key: table_ack, options: [under_2, over_2, not_observed]}
+    failure_when: "turn_wait in [10_to_20, over_20] or table_ack == over_2"
+    escalate_when: null
+    objective: true
+    default_severity: medium
+    severity_range: [low, medium]
+    remediation_window: {low: 60d, medium: 30d}
+    evidence_required: observed times
+    examples:
+      pass: "Turn order ready in 6 minutes."
+      fail: "Turn order took 25 minutes, one cook on."
+      ambiguous: "Service was slow."
+
+  - id: GLF-GST-03
+    category: guest_service
+    zones: [pro_shop]
+    title: Merchandise presented and priced
+    requirement: Merchandise is faced, sized and priced; no empty fixtures or handwritten price tags.
+    measurable_criteria:
+      - {key: priced, options: [all, some_missing]}
+      - {key: presentation, options: [good, empty_fixtures, disorganised]}
+    failure_when: "priced != all or presentation != good"
+    escalate_when: null
+    objective: false
+    default_severity: low
+    severity_range: [low, low]
+    remediation_window: {low: 60d}
+    evidence_required: which fixture
+    examples:
+      pass: "Apparel faced and sized."
+      fail: "Two empty glove fixtures, polo rack unpriced."
+      ambiguous: "Shop looked tired."
+
+  - id: GLF-GST-04
+    category: guest_service
+    zones: [restrooms, course]
+    title: On-course amenities stocked
+    requirement: On-course restrooms and water stations are open, stocked and cleaned at least twice per day.
+    measurable_criteria:
+      - {key: water_stations, options: [all_stocked, some_empty]}
+      - {key: course_restrooms, options: [open_stocked, closed_or_unstocked]}
+    failure_when: "water_stations != all_stocked or course_restrooms != open_stocked"
+    escalate_when: null
+    objective: true
+    default_severity: low
+    severity_range: [low, medium]
+    remediation_window: {low: 60d, medium: 30d}
+    evidence_required: which station / restroom
+    examples:
+      pass: "Water at 3, 8, 12, 16 all full."
+      fail: "Restroom at the turn locked, no sign."
+      ambiguous: "Amenities lacking."

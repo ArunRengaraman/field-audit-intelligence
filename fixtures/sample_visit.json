@@ -1,0 +1,19 @@
+{
+  "consultant_name": "Sample Consultant",
+  "visit_date": "2026-12-08",
+  "steps": [
+    {"type": "checklist", "standard_id": "GLF-SAF-01", "answer": "N", "zone": "cart_barn"},
+    {"type": "note", "zone": "cart_barn", "text": "Cart barn fire extinguisher by charger bank A has an annual service tag that expired August 2025. Monthly check tag last initialled in June."},
+    {"type": "note", "zone": "pro_shop", "text": "Floor looked a little dirty near the register."},
+    {"type": "note", "zone": "restrooms", "text": "Men's restroom seemed kind of messy."},
+    {"type": "note", "zone": "entrance_signage", "text": "Staff greeting at the bag drop felt rushed."},
+    {"type": "note", "zone": "entrance_signage", "text": "Parking lot line paint is faded."},
+    {"type": "checklist", "standard_id": "GLF-SIG-01", "answer": "Y", "zone": "pro_shop"},
+    {"type": "note", "zone": "pro_shop", "text": "Waited 12 minutes to check in at the pro shop counter with one staff member on duty and four groups in line."},
+    {"type": "photo", "zone": "food_beverage", "text": "Grill station: no sanitiser bucket visible at the line; prep counter itself wiped clean."}
+  ],
+  "probe_answers": {
+    "GLF-CLN-03": {"prefer": ["spill_wet", "spill"]},
+    "GLF-CLN-01": {"skip": true}
+  }
+}

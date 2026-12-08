@@ -1,0 +1,103 @@
+"""Stage 0: pre-visit public reviews -> snapshot + themes. Never blocks the audit."""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+from app.llm import LLMError, load_prompt, wrap_reviews
+from app.models import Review, ThemesResult
+from app.pipeline import Ctx
+from app.places import PlacesError, fetch_details, resolve_place_id
+from app.reviews import filter_reviews, parse_reviews, sample_statement, unavailable_statement
+
+SINGLE_REVIEW_PREFIX = "One guest reported: "
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def themes_user_message(ctx: Ctx, reviews: list[Review]) -> str:
+    return f"<categories>{', '.join(ctx.registry.categories)}</categories>\n{wrap_reviews(reviews)}"
+
+
+def enforce_theme_rules(themes: ThemesResult, known_ids: set[str], categories: list[str]) -> list[dict]:
+    """Code rules on model themes: drop unknown REV ids, drop themes left with none,
+    prefix single-review themes, clear categories the registry doesn't have."""
+    out: list[dict] = []
+    for t in themes.themes:
+        ids = list(dict.fromkeys(i for i in t.review_ids if i in known_ids))
+        if not ids:
+            continue
+        text = t.theme.strip()
+        if len(ids) < 2 and not text.startswith(SINGLE_REVIEW_PREFIX):
+            text = SINGLE_REVIEW_PREFIX + text
+        out.append({"theme": text, "review_ids": ids, "category": t.category if t.category in categories else None})
+    return out
+
+
+def _unavailable(reason: str, place_id: str | None) -> dict:
+    return {
+        "available": False, "synthetic": False, "fetched_at": _now(), "place_id": place_id,
+        "google_maps_uri": None, "reason": reason, "n_returned": 0, "n_recent": 0, "n_negative": 0,
+        "n_mixed": 0, "statement": unavailable_statement(reason), "reviews": [],
+    }
+
+
+async def _fetch(visit: dict, ctx: Ctx) -> tuple[dict, list[Review], object]:
+    loc = ctx.store.get_location(visit["location_id"])
+    place_id = loc.get("google_place_id") or None
+    if not place_id:
+        query = f"{loc['name']}, {loc['address']}" if loc.get("address") else loc["name"]
+        place_id = await resolve_place_id(query, ctx.settings)
+        ctx.store.set_place_id(loc["id"], place_id)
+    details = await fetch_details(place_id, ctx.settings)
+    reviews = parse_reviews(details)
+    f = filter_reviews(reviews, visit["visit_date"])
+    negative = {r.id for r in f.negative}
+    mixed = {r.id for r in f.mixed}
+    recent = {r.id for r in f.recent}
+    snapshot = {
+        "available": True,
+        "synthetic": bool(details.get("synthetic", False)),
+        "fetched_at": details.get("fetched_at") or _now(),
+        "place_id": place_id,
+        "google_maps_uri": details.get("googleMapsUri"),
+        "n_returned": f.n_returned,
+        "n_recent": len(f.recent),
+        "n_negative": len(f.negative),
+        "n_mixed": len(f.mixed),
+        "statement": sample_statement(f),
+        "reviews": [
+            {**r.model_dump(mode="json"), "recent": r.id in recent,
+             "bucket": "negative" if r.id in negative else "mixed" if r.id in mixed else "other"}
+            for r in reviews
+        ],
+    }
+    return snapshot, f.negative + f.mixed, f
+
+
+async def run_previsit(visit_id: int, ctx: Ctx) -> dict:
+    visit = ctx.store.get_visit(visit_id)
+    try:
+        snapshot, to_summarise, _ = await _fetch(visit, ctx)
+    except PlacesError as err:
+        snapshot, to_summarise = _unavailable(err.reason, None), []
+    except Exception as err:  # reviews are never a blocking dependency
+        snapshot, to_summarise = _unavailable(f"unexpected error: {type(err).__name__}", None), []
+    ctx.store.save_review_snapshot(visit_id, snapshot)
+
+    themes: list[dict] = []
+    if to_summarise:
+        system, version = load_prompt("themes")
+        try:
+            result = await ctx.llm.call(
+                stage="themes", tier="fast", system=system, user=themes_user_message(ctx, to_summarise),
+                schema=ThemesResult, prompt_version=version, visit_id=visit_id,
+            )
+            themes = enforce_theme_rules(result, {r.id for r in to_summarise}, ctx.registry.categories)
+        except LLMError as err:
+            ctx.store.log_event(visit_id, "themes_failed", {"kind": err.kind, "message": err.message})
+        except Exception as err:
+            ctx.store.log_event(visit_id, "themes_failed", {"kind": "unexpected", "message": type(err).__name__})
+    ctx.store.save_themes(visit_id, themes)
+    return {**snapshot, "themes": themes}

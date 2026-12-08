@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Parking lot line paint is faded in the overflow lot."
+          }
+        ],
+        "reasoning": "The note describes faded parking line paint in the overflow lot. The wayfinding standard covers signs (entrance, parking and course), not pavement markings, so this does not tie to a standard. It is recorded for the consultant's awareness.",
+        "severity": null,
+        "standard_id": null,
+        "status": "observation",
+        "verify_on_site": false
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 838,
+    "output_tokens": 168
+  }
+}

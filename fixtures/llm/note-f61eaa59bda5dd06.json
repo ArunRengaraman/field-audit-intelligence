@@ -1,0 +1,47 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "candidate_standard_ids": [
+      "GLF-CLN-01"
+    ],
+    "hedges": [
+      "seemed",
+      "kind of"
+    ],
+    "probe": {
+      "evidence_id": "N-3.1",
+      "options": [
+        {
+          "answer": "soiled_fixtures",
+          "outcome": "Medium: cleanliness finding"
+        },
+        {
+          "answer": "floor_debris",
+          "outcome": "Medium: cleanliness finding"
+        },
+        {
+          "answer": "odour",
+          "outcome": "Medium: cleanliness finding"
+        },
+        {
+          "answer": "item_missing",
+          "outcome": "Medium: cleanliness finding (stock failure)"
+        },
+        {
+          "answer": "clean_just_untidy",
+          "outcome": "Not a violation"
+        }
+      ],
+      "question": "In the men's restroom, what is the problem: fixtures, floor, odour, or stock?",
+      "standard_id": "GLF-CLN-01",
+      "why": "Messy but clean-and-stocked restrooms pass, while any soiled fixture, debris, odour or missing stock fails the standard at medium severity."
+    }
+  },
+  "stage": "note",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1394,
+    "input_tokens": 662,
+    "output_tokens": 320
+  }
+}

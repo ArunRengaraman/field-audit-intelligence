@@ -1,0 +1,42 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "candidate_standard_ids": [
+      "GLF-CRS-01"
+    ],
+    "hedges": [
+      "a bit rough"
+    ],
+    "probe": {
+      "evidence_id": "N-1.1",
+      "options": [
+        {
+          "answer": "unrepaired_marks",
+          "outcome": "Medium: cleanliness finding"
+        },
+        {
+          "answer": "uneven_or_bare",
+          "outcome": "Medium: playing-standard finding"
+        },
+        {
+          "answer": "divots_unfilled",
+          "outcome": "Medium: playing-standard finding"
+        },
+        {
+          "answer": "good",
+          "outcome": "Not a violation"
+        }
+      ],
+      "question": "Which problem applies: unrepaired ball marks, bare or uneven greens, or divots unfilled on tees?",
+      "standard_id": "GLF-CRS-01",
+      "why": "Unrepaired marks, bare greens, or unfilled tee divots each fail the standard (Medium), while a good condition would not be a violation."
+    }
+  },
+  "stage": "note",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1394,
+    "input_tokens": 1600,
+    "output_tokens": 289
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Course is a bit rough overall."
+          }
+        ],
+        "reasoning": "The note says the course is \"a bit rough\" but does not say which holes or whether the greens or tees are affected. The standard needs the specific condition of greens and tees, so this cannot be confirmed as a failure yet.",
+        "severity": "medium",
+        "standard_id": "GLF-CRS-01",
+        "status": "needs_clarification",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 1609,
+    "output_tokens": 168
+  }
+}

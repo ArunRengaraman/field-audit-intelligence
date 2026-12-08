@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Walk the men's restroom now and bring it fully to standard: wipe and sanitize surfaces, empty the trash, mop the floor, and restock soap, paper and towels. Check that the cleaning log is signed within the last 2 hours, and sign it after each check. Remind the team that every restroom check should cover cleanliness, supplies and odour, so any shortfall is caught and fixed at that visit.",
+        "why_it_matters": "A clean, fully stocked and fresh restroom supports guest hygiene and comfort, and keeps the experience consistent across every location in the brand."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 696,
+    "input_tokens": 203,
+    "output_tokens": 215
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Remind the bag drop and counter team that every guest should be acknowledged within 30 seconds with a friendly, unhurried greeting, and have a team lead walk through what that sounds like at the bag drop. Ask the team to pause, make eye contact and greet each guest before starting any task, even when the area is busy. Have a lead observe a few bag drop greetings during a busy period and share quick, supportive feedback with the team.",
+        "why_it_matters": "A warm, unhurried greeting is the first impression guests have of the location and keeps the arrival experience consistent across the brand."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 696,
+    "input_tokens": 179,
+    "output_tokens": 213
+  }
+}

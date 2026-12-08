@@ -1,0 +1,27 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "findings": [
+      {
+        "evidence": [
+          {
+            "evidence_id": "N-1.1",
+            "quote": "Staff greeting at the counter felt rushed and curt; no eye contact."
+          }
+        ],
+        "reasoning": "The consultant noted the counter greeting felt rushed and curt, which would fail the requirement for a friendly, unhurried greeting. Greeting tone is a subjective standard and no timing was recorded, so this is flagged for the consultant's judgment at the default low severity.",
+        "severity": "low",
+        "standard_id": "GLF-GST-01",
+        "status": "flagged_for_judgment",
+        "verify_on_site": true
+      }
+    ]
+  },
+  "stage": "assess",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1640,
+    "input_tokens": 2291,
+    "output_tokens": 201
+  }
+}

@@ -1,0 +1,24 @@
+# Render Blueprint: New > Blueprint > pick this repo. Render asks for the two keys.
+services:
+  - type: web
+    name: field-audit-intelligence
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app
+    healthCheckPath: /api/config
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: HOST
+        value: 0.0.0.0
+      # The sample visit replays its recordings (free); only text a visitor types reaches the live AI.
+      - key: REPLAY_FIRST
+        value: "1"
+      # Hard cap on live AI calls per day (about $0.003 each), so a public link can't run up the bill.
+      - key: DAILY_AI_CALL_LIMIT
+        value: "200"
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
