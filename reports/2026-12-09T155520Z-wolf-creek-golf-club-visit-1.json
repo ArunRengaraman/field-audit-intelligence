@@ -1,0 +1,508 @@
+{
+  "location": {
+    "id": 1,
+    "name": "Wolf Creek Golf Club",
+    "address": "3000 Union Rd SW, Atlanta, GA 30331",
+    "brand": "broadpeak-golf-sample",
+    "google_place_id": null
+  },
+  "visit_date": "2026-12-08",
+  "consultant_name": "Sample Consultant",
+  "standards_version": "2026.12-sample.1",
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 1,
+    "observations": 1,
+    "not_assessed": 15
+  },
+  "actions": [
+    {
+      "id": 1,
+      "status": "supported",
+      "standard_id": "GLF-SAF-01",
+      "standard_title": "Fire extinguishers present, accessible and in date",
+      "category": "safety",
+      "zones": [
+        "clubhouse",
+        "pro_shop",
+        "food_beverage",
+        "cart_barn"
+      ],
+      "severity_proposed": "high",
+      "severity_final": "high",
+      "evidence": [
+        {
+          "evidence_id": "CHK-GLF-SAF-01",
+          "quote": "N",
+          "unit_text": "Fire extinguishers present, accessible and in date: N"
+        }
+      ],
+      "reasoning": "Checklist marked non-compliant.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2026-12-15",
+        "rule": "GLF-SAF-01 high → 7 days from visit date",
+        "contain_by": null
+      },
+      "action_text": {
+        "what_to_do": "Fix it.",
+        "why_it_matters": "Standards."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 4,
+      "status": "supported",
+      "standard_id": "GLF-OPS-01",
+      "standard_title": "Tee-time check-in completed within 5 minutes",
+      "category": "operating_procedures",
+      "zones": [
+        "pro_shop"
+      ],
+      "severity_proposed": "medium",
+      "severity_final": "medium",
+      "evidence": [
+        {
+          "evidence_id": "N-6.1",
+          "quote": "Waited 12 minutes",
+          "unit_text": "Waited 12 minutes to check in at the pro shop counter with one staff member on duty and four groups in line."
+        }
+      ],
+      "reasoning": "Wait exceeded 5 minutes.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2027-01-07",
+        "rule": "GLF-OPS-01 medium → 30 days from visit date",
+        "contain_by": null
+      },
+      "action_text": {
+        "what_to_do": "Fix it.",
+        "why_it_matters": "Standards."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 2,
+      "status": "flagged_for_judgment",
+      "standard_id": "GLF-GST-01",
+      "standard_title": "Guests greeted warmly on arrival",
+      "category": "guest_service",
+      "zones": [
+        "pro_shop",
+        "entrance_signage",
+        "clubhouse"
+      ],
+      "severity_proposed": "low",
+      "severity_final": "low",
+      "evidence": [
+        {
+          "evidence_id": "N-4.1",
+          "quote": "felt rushed",
+          "unit_text": "Staff greeting at the bag drop felt rushed."
+        }
+      ],
+      "reasoning": "Greeting rushed.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2027-02-06",
+        "rule": "GLF-GST-01 low → 60 days from visit date",
+        "contain_by": null
+      },
+      "action_text": {
+        "what_to_do": "Fix it.",
+        "why_it_matters": "Standards."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    }
+  ],
+  "observations": [
+    {
+      "id": 3,
+      "status": "observation",
+      "standard_id": null,
+      "standard_title": null,
+      "category": null,
+      "zones": [
+        "entrance_signage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [
+        {
+          "evidence_id": "N-5.1",
+          "quote": "line paint is faded",
+          "unit_text": "Parking lot line paint is faded."
+        }
+      ],
+      "reasoning": "No standard covers parking paint.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    }
+  ],
+  "not_assessed": [
+    {
+      "id": 5,
+      "status": "not_assessed",
+      "standard_id": "GLF-CLN-01",
+      "standard_title": "Restrooms clean, stocked and odour-free",
+      "category": "cleanliness",
+      "zones": [
+        "restrooms"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 6,
+      "status": "not_assessed",
+      "standard_id": "GLF-CLN-02",
+      "standard_title": "Food-contact surfaces and prep areas sanitised",
+      "category": "cleanliness",
+      "zones": [
+        "food_beverage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 7,
+      "status": "not_assessed",
+      "standard_id": "GLF-CLN-03",
+      "standard_title": "Guest-facing floors clean and hazard-free",
+      "category": "cleanliness",
+      "zones": [
+        "pro_shop",
+        "clubhouse"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 8,
+      "status": "not_assessed",
+      "standard_id": "GLF-CLN-04",
+      "standard_title": "Dining tables and seating reset between guests",
+      "category": "cleanliness",
+      "zones": [
+        "food_beverage",
+        "clubhouse"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 9,
+      "status": "not_assessed",
+      "standard_id": "GLF-CRT-01",
+      "standard_title": "Carts clean, charged and roadworthy",
+      "category": "cart_fleet",
+      "zones": [
+        "cart_barn"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 10,
+      "status": "not_assessed",
+      "standard_id": "GLF-CRT-02",
+      "standard_title": "Charging area safe and ventilated",
+      "category": "cart_fleet",
+      "zones": [
+        "cart_barn"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 11,
+      "status": "not_assessed",
+      "standard_id": "GLF-GST-02",
+      "standard_title": "Food and beverage service timing",
+      "category": "guest_service",
+      "zones": [
+        "food_beverage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 12,
+      "status": "not_assessed",
+      "standard_id": "GLF-GST-03",
+      "standard_title": "Merchandise presented and priced",
+      "category": "guest_service",
+      "zones": [
+        "pro_shop"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 13,
+      "status": "not_assessed",
+      "standard_id": "GLF-GST-04",
+      "standard_title": "On-course amenities stocked",
+      "category": "guest_service",
+      "zones": [
+        "restrooms",
+        "course"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 14,
+      "status": "not_assessed",
+      "standard_id": "GLF-OPS-02",
+      "standard_title": "Food temperature logs completed",
+      "category": "operating_procedures",
+      "zones": [
+        "food_beverage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 15,
+      "status": "not_assessed",
+      "standard_id": "GLF-OPS-03",
+      "standard_title": "Cash handling and register procedures followed",
+      "category": "operating_procedures",
+      "zones": [
+        "pro_shop",
+        "food_beverage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 16,
+      "status": "not_assessed",
+      "standard_id": "GLF-SAF-02",
+      "standard_title": "Emergency exits clear and illuminated",
+      "category": "safety",
+      "zones": [
+        "clubhouse",
+        "food_beverage",
+        "cart_barn"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 17,
+      "status": "not_assessed",
+      "standard_id": "GLF-SAF-03",
+      "standard_title": "First-aid kit and AED available and checked",
+      "category": "safety",
+      "zones": [
+        "clubhouse",
+        "food_beverage",
+        "pro_shop"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 18,
+      "status": "not_assessed",
+      "standard_id": "GLF-SIG-02",
+      "standard_title": "Wayfinding and entrance signage legible and intact",
+      "category": "signage",
+      "zones": [
+        "entrance_signage",
+        "course"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 19,
+      "status": "not_assessed",
+      "standard_id": "GLF-SIG-03",
+      "standard_title": "Lightning and weather safety signage posted",
+      "category": "signage",
+      "zones": [
+        "course",
+        "entrance_signage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": null,
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    }
+  ],
+  "reviews": {
+    "available": false,
+    "synthetic": false,
+    "fetched_at": "2026-12-09T15:55:19.858609+00:00",
+    "place_id": null,
+    "google_maps_uri": null,
+    "reason": "no recorded Places data",
+    "n_returned": 0,
+    "n_recent": 0,
+    "n_negative": 0,
+    "n_mixed": 0,
+    "statement": "Public reviews unavailable for this visit (no recorded Places data).",
+    "reviews": [],
+    "rating": null,
+    "user_rating_count": null,
+    "summary": null,
+    "review_source": "google",
+    "review_source_error": null,
+    "themes": [],
+    "links": []
+  },
+  "disputes": [],
+  "released_at": "2026-12-09T15:55:20.005574+00:00"
+}
