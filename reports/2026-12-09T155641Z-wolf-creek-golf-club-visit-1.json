@@ -1,0 +1,951 @@
+{
+  "location": {
+    "id": 1,
+    "name": "Wolf Creek Golf Club",
+    "address": "3000 Union Rd SW, Atlanta, GA 30331",
+    "brand": "broadpeak-golf-sample",
+    "google_place_id": "ChIJidBnzN4f9YgR1h0vjjRg_10"
+  },
+  "visit_date": "2026-12-08",
+  "consultant_name": "Sample Consultant",
+  "standards_version": "2026.12-sample.1",
+  "summary": {
+    "critical": 2,
+    "high": 1,
+    "medium": 2,
+    "low": 2,
+    "observations": 0,
+    "not_assessed": 11
+  },
+  "actions": [
+    {
+      "id": 3,
+      "status": "needs_clarification",
+      "standard_id": "GLF-CLN-01",
+      "standard_title": "Restrooms clean, stocked and odour-free",
+      "category": "cleanliness",
+      "zones": [
+        "restrooms"
+      ],
+      "severity_proposed": "medium",
+      "severity_final": "critical",
+      "evidence": [
+        {
+          "evidence_id": "N-3.1",
+          "quote": "Men's restroom seemed kind of messy",
+          "unit_text": "Men's restroom seemed kind of messy."
+        }
+      ],
+      "reasoning": "The note says the men's restroom seemed messy, but does not say what was soiled or missing, or whether the cleaning log was current. More detail is needed to tie it to the standard.",
+      "verify_on_site": true,
+      "consultant_decision": "edited",
+      "decision_reason": "seen on site",
+      "deadline": {
+        "due": "2026-12-11",
+        "rule": "default critical → contain within 24h, fix within 72h",
+        "contain_by": "2026-12-09"
+      },
+      "action_text": {
+        "what_to_do": "Walk through the men's restroom now and clean every surface (floors, sinks, toilets, counters), empty the bins, and restock soap, toilet paper and paper towels so all are fully supplied. Check the cleaning log and sign it with the time of each check, so there is an entry within the last 2 hours at all times. Brief the team on the full GLF-CLN-01 checklist so the men's restroom is checked against the same list as the women's.",
+        "why_it_matters": "A clean, fully stocked restroom protects guest hygiene and keeps the guest experience consistent with what guests expect from the brand."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": true
+    },
+    {
+      "id": 7,
+      "status": "supported",
+      "standard_id": "GLF-CLN-02",
+      "standard_title": "Food-contact surfaces and prep areas sanitised",
+      "category": "cleanliness",
+      "zones": [
+        "food_beverage"
+      ],
+      "severity_proposed": "critical",
+      "severity_final": "critical",
+      "evidence": [
+        {
+          "evidence_id": "P-1",
+          "quote": "no sanitiser bucket visible at the line",
+          "unit_text": "Grill station: no sanitiser bucket visible at the line; prep counter itself wiped clean."
+        }
+      ],
+      "reasoning": "No sanitiser bucket was visible at the grill station line, so sanitiser is not present, which fails the standard. Severity is raised from high to critical because the escalation condition of no sanitiser present is met. The prep counter itself was wiped clean.",
+      "verify_on_site": true,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2026-12-11",
+        "rule": "default critical → contain within 24h, fix within 72h",
+        "contain_by": "2026-12-09"
+      },
+      "action_text": {
+        "what_to_do": "Set up a sanitiser bucket at the grill station line right away, filled to the concentration posted for the location, and confirm it with a test strip. Add a check to the opening and shift-change checklist so a labelled, in-date sanitiser bucket is in place at the line before service starts. Brief the grill team on keeping the bucket at the line throughout service and changing the solution on the posted schedule.",
+        "why_it_matters": "Having sanitiser at the line lets the team keep food-contact surfaces safe between tasks, which protects guests and keeps the standard consistent across all locations."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": true
+    },
+    {
+      "id": 1,
+      "status": "supported",
+      "standard_id": "GLF-SAF-01",
+      "standard_title": "Fire extinguishers present, accessible and in date",
+      "category": "safety",
+      "zones": [
+        "clubhouse",
+        "pro_shop",
+        "food_beverage",
+        "cart_barn"
+      ],
+      "severity_proposed": "high",
+      "severity_final": "high",
+      "evidence": [
+        {
+          "evidence_id": "CHK-GLF-SAF-01",
+          "quote": "N",
+          "unit_text": "Fire extinguishers present, accessible and in date: N"
+        },
+        {
+          "evidence_id": "N-1.1",
+          "quote": "annual service tag that expired August 2025",
+          "unit_text": "Cart barn fire extinguisher by charger bank A has an annual service tag that expired August 2025."
+        },
+        {
+          "evidence_id": "N-1.2",
+          "quote": "Monthly check tag last initialled in June",
+          "unit_text": "Monthly check tag last initialled in June."
+        }
+      ],
+      "reasoning": "The cart barn extinguisher by charger bank A has an expired annual service tag and a monthly check tag last initialled in June. Both fail the requirement for current tags, and the checklist was marked N. Severity stays at the default because the extinguisher is present.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2026-12-15",
+        "rule": "GLF-SAF-01 high → 7 days from visit date",
+        "contain_by": null
+      },
+      "action_text": {
+        "what_to_do": "1) Book a licensed fire protection vendor to service the cart barn extinguisher by charger bank A (or replace it with a serviced unit) and make sure a new annual service tag is attached. 2) Inspect that extinguisher now, confirm it is unobstructed with the gauge in the green, and initial and date the monthly check tag. 3) Add the cart barn extinguisher to the monthly safety check routine, with a named person who initials the tag each month, and check the other extinguishers' tags at the same time.",
+        "why_it_matters": "Current tags show the extinguisher has been inspected and will work in an emergency near the charging equipment, which protects guests and staff and keeps safety standards consistent across the brand."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 2,
+      "status": "supported",
+      "standard_id": "GLF-CLN-03",
+      "standard_title": "Guest-facing floors clean and hazard-free",
+      "category": "cleanliness",
+      "zones": [
+        "pro_shop",
+        "clubhouse"
+      ],
+      "severity_proposed": "medium",
+      "severity_final": "medium",
+      "evidence": [
+        {
+          "evidence_id": "N-2.1",
+          "quote": "Floor looked a little dirty near the register",
+          "unit_text": "Floor looked a little dirty near the register."
+        },
+        {
+          "evidence_id": "PR-1",
+          "quote": "spill_wet",
+          "unit_text": "Near the register, what is on the floor: loose debris, a wet spill, or a stain? → spill_wet"
+        }
+      ],
+      "reasoning": "The consultant's answer identifies a wet spill on the floor near the pro shop register, which fails the requirement for guest-area floors to be free of spills. No evidence says whether it was a slip hazard, so severity stays at the default.",
+      "verify_on_site": true,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2027-01-07",
+        "rule": "GLF-CLN-03 medium → 30 days from visit date",
+        "contain_by": null
+      },
+      "action_text": {
+        "what_to_do": "Clean up the wet spill near the pro shop register right away and dry the area fully, using a wet floor sign until the floor is dry. Add a quick floor check of the register area to the opening routine and to regular rounds during open hours, and wipe up any spills or debris found. Remind pro shop team members to report and clean spills as soon as they see them, and keep spill supplies and wet floor signs within reach of the register.",
+        "why_it_matters": "Keeping guest-area floors free of spills and buildup helps prevent slips and gives every guest the same clean, well-kept experience the brand promises."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 6,
+      "status": "supported",
+      "standard_id": "GLF-OPS-01",
+      "standard_title": "Tee-time check-in completed within 5 minutes",
+      "category": "operating_procedures",
+      "zones": [
+        "pro_shop"
+      ],
+      "severity_proposed": "medium",
+      "severity_final": "medium",
+      "evidence": [
+        {
+          "evidence_id": "N-6.1",
+          "quote": "Waited 12 minutes to check in at the pro shop counter",
+          "unit_text": "Waited 12 minutes to check in at the pro shop counter with one staff member on duty and four groups in line."
+        }
+      ],
+      "reasoning": "Check-in took 12 minutes with one staff member and four groups in line, over the 5-minute requirement. Severity stays at medium, the maximum allowed for this standard.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2027-01-07",
+        "rule": "GLF-OPS-01 medium → 30 days from visit date",
+        "contain_by": null
+      },
+      "action_text": {
+        "what_to_do": "Schedule at least two team members at the pro shop counter during peak tee-time arrival periods so a single person is not handling check-in for several groups at once. Set up a simple queue routine: greet each waiting group, collect names for the tee sheet, and complete check-in for the next group while earlier guests finish payment or questions. Time a sample of check-ins during the next busy period and review with the team to confirm guests are checked in within 5 minutes.",
+        "why_it_matters": "Checking guests in within 5 minutes keeps tee times on schedule and gives every guest a smooth, consistent start to their round."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 4,
+      "status": "flagged_for_judgment",
+      "standard_id": "GLF-GST-01",
+      "standard_title": "Guests greeted warmly on arrival",
+      "category": "guest_service",
+      "zones": [
+        "pro_shop",
+        "entrance_signage",
+        "clubhouse"
+      ],
+      "severity_proposed": "low",
+      "severity_final": "low",
+      "evidence": [
+        {
+          "evidence_id": "N-4.1",
+          "quote": "felt rushed",
+          "unit_text": "Staff greeting at the bag drop felt rushed."
+        }
+      ],
+      "reasoning": "The note says the bag drop greeting felt rushed. Tone is a subjective standard, and no timing was recorded, so the reviewing consultant should decide whether it fails.",
+      "verify_on_site": true,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2027-02-06",
+        "rule": "GLF-GST-01 low → 60 days from visit date",
+        "contain_by": null
+      },
+      "action_text": {
+        "what_to_do": "Hold a short team huddle at the bag drop and counter to review the greeting standard: acknowledge each guest within 30 seconds with eye contact, a smile and a friendly, unhurried welcome, even when finishing another task. Practice the greeting in pairs, with a focus on pace and tone, so it sounds welcoming rather than rushed. Have a shift lead observe several arrivals at the bag drop over the next few shifts and give coaching feedback on pacing and warmth.",
+        "why_it_matters": "A warm, unhurried greeting sets the tone for the whole stay and keeps the guest experience consistent across every location in the brand."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 5,
+      "status": "supported",
+      "standard_id": "GLF-SIG-02",
+      "standard_title": "Wayfinding and entrance signage legible and intact",
+      "category": "signage",
+      "zones": [
+        "entrance_signage",
+        "course"
+      ],
+      "severity_proposed": "low",
+      "severity_final": "low",
+      "evidence": [
+        {
+          "evidence_id": "N-5.1",
+          "quote": "Parking lot line paint is faded",
+          "unit_text": "Parking lot line paint is faded."
+        }
+      ],
+      "reasoning": "The parking lot line paint is recorded as faded, so the condition is not good. This fails the requirement that parking wayfinding be legible and intact, at the default low severity.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": {
+        "due": "2027-02-06",
+        "rule": "GLF-SIG-02 low → 60 days from visit date",
+        "contain_by": null
+      },
+      "action_text": {
+        "what_to_do": "Repaint the faded parking lot lines and any painted parking markings so they are clearly visible, using the brand-approved paint color and layout. After repainting, walk the lot from the entrance at 30 feet to confirm the lines and markings read clearly. Add a periodic check of parking lot paint to your regular facility walk-through so fading is caught early.",
+        "why_it_matters": "Clear parking markings help guests park safely and find their way to the entrance, and they keep the location looking well maintained and consistent with the brand."
+      },
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    }
+  ],
+  "observations": [],
+  "not_assessed": [
+    {
+      "id": 8,
+      "status": "not_assessed",
+      "standard_id": "GLF-CLN-04",
+      "standard_title": "Dining tables and seating reset between guests",
+      "category": "cleanliness",
+      "zones": [
+        "food_beverage",
+        "clubhouse"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 9,
+      "status": "not_assessed",
+      "standard_id": "GLF-CRT-01",
+      "standard_title": "Carts clean, charged and roadworthy",
+      "category": "cart_fleet",
+      "zones": [
+        "cart_barn"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 10,
+      "status": "not_assessed",
+      "standard_id": "GLF-CRT-02",
+      "standard_title": "Charging area safe and ventilated",
+      "category": "cart_fleet",
+      "zones": [
+        "cart_barn"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 11,
+      "status": "not_assessed",
+      "standard_id": "GLF-GST-02",
+      "standard_title": "Food and beverage service timing",
+      "category": "guest_service",
+      "zones": [
+        "food_beverage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 12,
+      "status": "not_assessed",
+      "standard_id": "GLF-GST-03",
+      "standard_title": "Merchandise presented and priced",
+      "category": "guest_service",
+      "zones": [
+        "pro_shop"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 13,
+      "status": "not_assessed",
+      "standard_id": "GLF-GST-04",
+      "standard_title": "On-course amenities stocked",
+      "category": "guest_service",
+      "zones": [
+        "restrooms",
+        "course"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 14,
+      "status": "not_assessed",
+      "standard_id": "GLF-OPS-02",
+      "standard_title": "Food temperature logs completed",
+      "category": "operating_procedures",
+      "zones": [
+        "food_beverage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 15,
+      "status": "not_assessed",
+      "standard_id": "GLF-OPS-03",
+      "standard_title": "Cash handling and register procedures followed",
+      "category": "operating_procedures",
+      "zones": [
+        "pro_shop",
+        "food_beverage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 16,
+      "status": "not_assessed",
+      "standard_id": "GLF-SAF-02",
+      "standard_title": "Emergency exits clear and illuminated",
+      "category": "safety",
+      "zones": [
+        "clubhouse",
+        "food_beverage",
+        "cart_barn"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 17,
+      "status": "not_assessed",
+      "standard_id": "GLF-SAF-03",
+      "standard_title": "First-aid kit and AED available and checked",
+      "category": "safety",
+      "zones": [
+        "clubhouse",
+        "food_beverage",
+        "pro_shop"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    },
+    {
+      "id": 18,
+      "status": "not_assessed",
+      "standard_id": "GLF-SIG-03",
+      "standard_title": "Lightning and weather safety signage posted",
+      "category": "signage",
+      "zones": [
+        "course",
+        "entrance_signage"
+      ],
+      "severity_proposed": null,
+      "severity_final": null,
+      "evidence": [],
+      "reasoning": "Checklist item not answered during this visit.",
+      "verify_on_site": false,
+      "consultant_decision": "confirmed",
+      "decision_reason": null,
+      "deadline": null,
+      "action_text": null,
+      "bulk_eligible": false,
+      "needs_individual_confirm": false
+    }
+  ],
+  "reviews": {
+    "available": true,
+    "synthetic": false,
+    "fetched_at": "2026-12-09T15:00:18.967360+00:00",
+    "place_id": "ChIJidBnzN4f9YgR1h0vjjRg_10",
+    "google_maps_uri": "https://maps.google.com/?cid=6773238143428533718&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+    "n_returned": 30,
+    "n_recent": 19,
+    "n_negative": 2,
+    "n_mixed": 1,
+    "statement": "Based on the 30 most recent Google reviews, collected through SerpApi. 19 are from the last 90 days; 2 negative, 1 mixed. Public reviews are context only and did not determine any finding.",
+    "rating": 4,
+    "user_rating_count": 382,
+    "summary": {
+      "text": "People say this golf course is beautiful and challenging, with well-maintained fairways and greens, and a variety of holes. They also highlight the friendly and helpful staff, and the good value for the money.\n\nSome reviews mention the greens can be temporary.",
+      "disclosure": "Summarized with Gemini",
+      "reviews_uri": "https://www.google.com/maps/place//data=!4m4!3m3!1s0x88f51fdecc67d089:0x5dff60348e2f1dd6!9m1!1b1",
+      "flag_uri": "https://www.google.com/local/content/rap/report?postId=5%401:CAIQACodChtyc19oOjhmcTdzdFFyWERnVmRBVms3dmJOdkE%7CCAIQACorChtyc19oOjhmcTdzdFFyWERnVmRBVms3dmJOdkESDAjqtYzXBhDg3famAg&d=17924085&t=8"
+    },
+    "review_source": "serpapi",
+    "review_source_error": null,
+    "reviews": [
+      {
+        "id": "REV-1",
+        "rating": 5,
+        "text": "",
+        "publish_time": "2026-12-08T14:21:29Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-2",
+        "rating": 4,
+        "text": "",
+        "publish_time": "2026-12-03T22:43:34Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-3",
+        "rating": 5,
+        "text": "",
+        "publish_time": "2026-12-02T22:48:42Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-4",
+        "rating": 4,
+        "text": "I've played Wolf Creek a handful of times in the past few months and really enjoy the course. There are some legitimately tough holes and the greens are always smooth and true. Fairways are well maintained. I consider it one of the best deals in the area with their weekday rates. There are a few minor details that could make this an even better experience: I understand ownership has its reasons, but I'd love to be able to grab a cold beer at the turn. And the drinks they do have in the clubhouse are not kept cold at all. C'mon, turn the cooler down a bit. Finally, I've noticed a few times that the tee markers are sometimes set to where you can't see them as you arrive at the hole in your cart. A little attention to detail could make getting around this great course a lot easier.",
+        "publish_time": "2026-11-26T20:57:44Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-5",
+        "rating": 4,
+        "text": "Course is in great shape as usual. Greens are unbelievable. Staff very friendly. They finally got new Matts for the driving range! Price is great as well. My one gripe is food, they never have any food at the turn!. No breakfast for early rounds. Hope they csn address that. Other wise its a great place to play.",
+        "publish_time": "2026-11-18T13:34:38Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-6",
+        "rating": 1,
+        "text": "",
+        "publish_time": "2026-11-13T12:01:06Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "negative"
+      },
+      {
+        "id": "REV-7",
+        "rating": 5,
+        "text": "Clareese and Kim were great! Fun course. I will be back",
+        "publish_time": "2026-11-09T10:15:46Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-8",
+        "rating": 5,
+        "text": "Loved the layout. Conditions were great. Would definitely play again if was in Atlanta area.",
+        "publish_time": "2026-11-08T23:58:37Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-9",
+        "rating": 5,
+        "text": "Excellent course. Fun challenging holes with elevation and blind shots. Greens were in superb condition. I rented clubs (good new TaylorMade) set). 20 minutes from ATL airport, and in the airports flight path so got to see planes flying overhead. If you’re at a conference/business thing at the airport and you want to sneak away to play a round, go here. Great price, friendly staff, awesome rental clubs and can get there with ride share.",
+        "publish_time": "2026-11-07T18:37:24Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-10",
+        "rating": 5,
+        "text": "",
+        "publish_time": "2026-10-22T18:12:03Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-11",
+        "rating": 2,
+        "text": "I’ve played her many times and after recent purchase it has taken a different turn. Took my son out on a Monday, no Youth on the Course or kids discount. It took 2:45 mins for the front 9, no Marshall and by the time we got to 15 it was 4:20 mins and we were checked out. No hot dogs, no F&B on course, not sure what $150 gets you but a long day. Glad the filled the tee sheet for a terrible experience. Who owns this place now?? Not a golfer…",
+        "publish_time": "2026-10-12T23:20:01Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "negative"
+      },
+      {
+        "id": "REV-12",
+        "rating": 5,
+        "text": "Friend was in town and wanted a course not that far away from the ATL airport.  We booked here expecting an okay course but this was by far a steal and a great find.  Course was in amazing shape and the greens were some of the best I've played on.  Kudos to the greens keeper.  Pace of play was great and it was also nice to hit off of grass at the range versus mats.   But there is no doubt this is a well kept secret  and a great value.  I will be back.   Was a 40 minute drive for me from Sandy Springs, but well worth it.",
+        "publish_time": "2026-10-07T17:32:33Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-13",
+        "rating": 5,
+        "text": "Amazing sun rise over the driving range and then a lovely 18 holes on a great course.\nThank you Wolf Creek, and Cliff.",
+        "publish_time": "2026-10-01T16:18:34Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-14",
+        "rating": 5,
+        "text": "Played 18 today with my wife. The staff was great and Cliff was a class act. The course was awesome, challenging, and exceeded our expectations. Highly recommend it and we’ll be back when we come through town again.",
+        "publish_time": "2026-09-25T02:34:26Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-15",
+        "rating": 4,
+        "text": "Played a round here on a weekday morning and came away with a positive impression of the course conditions. Fairways were well-maintained, nice and tight, with greens rolling smooth and true for the most part. A few of the back nine holes have some tricky elevation changes that keep things interesting without feeling unfair or overly punishing. Pace of play was reasonable, didn't feel rushed but also weren't stuck waiting behind slow groups for long stretches. Clubhouse staff were friendly at check-in, and the pro shop had a decent selection if you needed last-minute gear. Cart paths could use some resurfacing in spots, a little bumpy in places which affected the ride between holes. Price point felt fair for the quality of the course, especially compared to some pricier clubs in the area charging more for similar conditions. Weather was great for our round, and the layout offers good variety between wooded and open holes. Solid public course overall, would definitely play here again.",
+        "publish_time": "2026-09-22T06:07:18Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-16",
+        "rating": 5,
+        "text": "New management and the course was immaculate.",
+        "publish_time": "2026-09-21T21:03:58Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-17",
+        "rating": 3,
+        "text": "The course was in pretty good shape. Didn’t lose any balls, so that’s a plus! Friendly staff & decent 5 hour pace\nNegatives:\nNO DRINKING WATER!!\nThere were no water coolers to be found. 92 degrees, sure, we should’ve brought more water with us but there were also no ice chests on the carts, when we made the turn, we were going to stock up on water and beer, NO BEER. Drank both of my large waters into the 11th, finally spotted a bev cart coming off of 16th green. Talking about a long day at the course!\nCart GPS geofencing was very tight, even when on the cart path our cart would alert us. We had to throw it in reverse more times to count inside of the respected authorized areas.",
+        "publish_time": "2026-09-21T00:18:51Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "mixed"
+      },
+      {
+        "id": "REV-18",
+        "rating": 5,
+        "text": "This is a hidden gem! They are putting a lot of money into the course and every time I play it it gets better. Even the food service has improved.  The cart girls have been showing up more frequent and appear to more knowledgeable of course etiquette than before. I play here almost every week and I love it. Great course and great price!",
+        "publish_time": "2026-09-20T20:42:10Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-19",
+        "rating": 5,
+        "text": "",
+        "publish_time": "2026-09-19T23:04:45Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": true,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-20",
+        "rating": 5,
+        "text": "",
+        "publish_time": "2026-08-31T19:47:00Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-21",
+        "rating": 2,
+        "text": "Went in today excited to try this new course out with a friend. I completely understand that it’s an expensive, nicer course and that they have a dress code. However, I was pretty disappointed with how the situation was handled.\n\nAfter asking about purchasing some balls, I was approached by who I was assuming was the manager and she informed me that my Under Armour shirt was “not appropriate attire.” The shirt was literally a breathable women’s golf shirt that I purchased from the women’s golf section at Dick’s Sporting Goods. I’ve played plenty of courses, including courses that are just as nice or more expensive, and have never had an issue wearing a shirt specifically designed and sold as golf attire.\n\nI even asked if there was anything in the pro shop I could purchase that would meet their dress code so I could play, and was told, “No, not anything that would fit you, it’s all men’s.” So… okay? 😂 Definitely not helpful.\n\nWhat makes it more frustrating is that the course’s posted dress code doesn’t explicitly state that women are required to wear a traditional polo. If the expectation is more specific than what is stated in the rules, I think that should be clearly communicated to guests beforehand.\n\nI have no problem following a dress code, but I do have a problem with being turned away while wearing an actual women’s golf shirt and then being given essentially no option to resolve the issue. Definitely left a bad first impression, especially for a course I was genuinely excited to try.\n\nOther than that, it was a pretty well kept course and the pace of play was great.",
+        "publish_time": "2026-08-31T00:01:31Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-22",
+        "rating": 5,
+        "text": "Didn't play due to rain but nice looking course and understanding staff",
+        "publish_time": "2026-08-30T20:16:50Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-23",
+        "rating": 5,
+        "text": "Absolutely love this place and the staff!  They were very accommodating to our group. Greens, Tee boxes and fairways are nice!",
+        "publish_time": "2026-08-30T15:49:44Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-24",
+        "rating": 4,
+        "text": "",
+        "publish_time": "2026-08-25T23:47:17Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-25",
+        "rating": 4,
+        "text": "Only played 3 holes before being rained out. Par 5, 3 and another 5 all of which played fair. Course plays fair from fairways and greens roll true but a little slow. Green speed influenced by grain.",
+        "publish_time": "2026-08-09T03:33:19Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-26",
+        "rating": 1,
+        "text": "Pace of play is horrendous. It’s 12:20 and we just finished hole 10 with a 9:20 tee time.",
+        "publish_time": "2026-08-08T16:19:52Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-27",
+        "rating": 1,
+        "text": "Very poor customer.service.\nCourse not worth $95 to play",
+        "publish_time": "2026-08-05T21:11:32Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-28",
+        "rating": 5,
+        "text": "The place has dramatically improved following the renovation. Excited to do my next family outing over here!",
+        "publish_time": "2026-08-05T00:09:37Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-29",
+        "rating": 5,
+        "text": "",
+        "publish_time": "2026-08-03T02:59:55Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      },
+      {
+        "id": "REV-30",
+        "rating": 4,
+        "text": "I found this course while in town for work with a quick \"Golf near me\" search lol, honestly it did not disappoint. The course itself was in decent enough shape for the price and location. The gentleman marshalling were actually kind which is a 180 to the normal Marshall's and I tried to do the scenery justice but my pictures don't compare. All in all worth the visit.",
+        "publish_time": "2026-07-29T22:58:45Z",
+        "author": "Google reviewer",
+        "author_uri": null,
+        "recent": false,
+        "bucket": "other"
+      }
+    ],
+    "themes": [
+      {
+        "index": 0,
+        "theme": "Slow pace of play, round took very long",
+        "review_ids": [
+          "REV-11",
+          "REV-17"
+        ],
+        "category": "operating_procedures",
+        "recurring": true
+      },
+      {
+        "index": 1,
+        "theme": "One guest reported: No Marshal visible on course during round",
+        "review_ids": [
+          "REV-11"
+        ],
+        "category": "operating_procedures",
+        "recurring": false
+      },
+      {
+        "index": 2,
+        "theme": "One guest reported: No drinking water or ice available on course",
+        "review_ids": [
+          "REV-17"
+        ],
+        "category": "guest_service",
+        "recurring": false
+      },
+      {
+        "index": 3,
+        "theme": "One guest reported: No beverage cart service for a long stretch",
+        "review_ids": [
+          "REV-17"
+        ],
+        "category": "guest_service",
+        "recurring": false
+      },
+      {
+        "index": 4,
+        "theme": "One guest reported: No food or beverage service available on course",
+        "review_ids": [
+          "REV-11"
+        ],
+        "category": "guest_service",
+        "recurring": false
+      },
+      {
+        "index": 5,
+        "theme": "One guest reported: Cart GPS geofencing alerts restricted movement on paths",
+        "review_ids": [
+          "REV-17"
+        ],
+        "category": "cart_fleet",
+        "recurring": false
+      }
+    ],
+    "links": [
+      {
+        "theme_index": 0,
+        "link_type": "related_category",
+        "finding_id": 6,
+        "wording": "Customers raised a related concern in this category.",
+        "rationale": "Both are operating procedures, but the finding covers tee-time check-in and not pace of play on the course."
+      },
+      {
+        "theme_index": 1,
+        "link_type": "related_category",
+        "finding_id": 6,
+        "wording": "Customers raised a related concern in this category.",
+        "rationale": "Both are operating procedures, but the finding covers tee-time check-in and not marshal presence on the course."
+      },
+      {
+        "theme_index": 2,
+        "link_type": "related_category",
+        "finding_id": 4,
+        "wording": "Customers raised a related concern in this category.",
+        "rationale": "Both are guest service items, but the finding covers greeting guests on arrival and not on-course water or ice."
+      },
+      {
+        "theme_index": 3,
+        "link_type": "related_category",
+        "finding_id": 4,
+        "wording": "Customers raised a related concern in this category.",
+        "rationale": "Both are guest service items, but the finding covers greeting guests on arrival and not beverage cart service."
+      },
+      {
+        "theme_index": 4,
+        "link_type": "related_category",
+        "finding_id": 4,
+        "wording": "Customers raised a related concern in this category.",
+        "rationale": "Both are guest service items, but the finding covers greeting guests on arrival and not on-course food or beverage service."
+      },
+      {
+        "theme_index": 5,
+        "link_type": "no_matching_finding",
+        "finding_id": null,
+        "wording": "Raised by customers but not found in this audit. Verify on site.",
+        "rationale": "No cart fleet finding exists, so the GPS geofencing theme may need to be verified on site."
+      }
+    ]
+  },
+  "disputes": [],
+  "released_at": "2026-12-09T15:56:41.959009+00:00"
+}
