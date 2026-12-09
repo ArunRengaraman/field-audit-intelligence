@@ -279,7 +279,7 @@ export function renderSetup(locations, config, ui = {}) {
         <input type="radio" name="location_id" value="${esc(l.id)}" ${i === 0 ? 'checked' : ''}>
         <span>
           <span class="loc-name">${esc(l.name)}</span><br><span class="small muted">${esc(l.address)}</span>
-          <span class="loc-meta"><span class="chip chip-zone">${esc(l.brand)}</span>${l.google_place_id ? '<span class="chip chip-status">Google place linked</span>' : '<span class="chip">Google place not yet linked</span>'}</span>
+          <span class="loc-meta"><span class="chip chip-zone">${esc(l.brand)}</span></span>
         </span>
       </label>`).join('')
     : '<p class="muted">No locations available.</p>';
@@ -435,7 +435,7 @@ function renderNoteMsg(msg) {
 export function renderWalkBrief(visit) {
   const zones = visit.zones || [];
   return `<p class="small"><strong>Zones to cover:</strong> ${zones.map((z) => esc(z.label)).join(', ') || '—'}</p>
-    <p class="small"><strong>Last audit:</strong> none on record (POC)</p>
+    <p class="small"><strong>Last audit:</strong> none on record</p>
     <h3 class="h-small">Public reviews</h3>
     ${renderReviewsBody(visit.reviews, { categories: null, showReviews: false })}`;
 }

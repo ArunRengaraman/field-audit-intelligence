@@ -4,7 +4,7 @@ Eight design questions, each answered with the part of the code that carries it 
 
 ## 1. Who is the primary user in the moment of use?
 
-**The field consultant, during the visit.** The franchisee reads the result afterwards, and the franchisee report shows only what a consultant has signed. (The POC has no logins, so the per-finding audit trail endpoint is open to anyone with the link and includes visit-wide AI events. A production build would put the trail behind consultant access and give franchisees a filtered view.)
+**The field consultant, during the visit.** The franchisee reads the result afterwards, and the franchisee report shows only what a consultant has signed. (There are no logins. The franchisee report's "Why?" links open a filtered view of the audit trail: only after release, only released findings, and none of the internal drafting steps.)
 
 That decision shapes the interaction model, **walk-and-probe**:
 
@@ -123,7 +123,7 @@ The work is split by how fast it has to be:
 | Action-plan wording | sign-off, one call per action, in parallel | Claude Sonnet 5.5 | text the franchisee reads |
 
 - Each visit makes 1–2 Places calls (the place ID is cached after the first).
-- System prompts are marked for caching, but at POC size most are below the minimum cacheable length, so the saving is small today. The large standards block is deterministic, so moving it into a cached prefix is the next cost step.
+- System prompts are marked for caching, but at the current size most are below the minimum cacheable length, so the saving is small today. The large standards block is deterministic, so moving it into a cached prefix is the next cost step.
 - Measured on the sample visit: 17 AI calls, about $0.06 per visit, note probes in about 2 s (README).
 - Every call's tokens and latency are written to the event log.
 - The Sonnet calls use Anthropic's server-side refusal fallback: if Sonnet declines a request on safety grounds, the API retries it on a fallback model inside the same call.
