@@ -195,3 +195,9 @@ def test_needs_clarification_cannot_be_plain_confirmed(client):
     r = client.post(f"/api/findings/{fid}/decision",
                     json={"decision": "edited", "severity_final": "medium", "reason": "Saw the spill myself"})
     assert r.status_code == 200 and r.json()["consultant_decision"] == "edited"
+
+
+def test_page_and_static_files_are_revalidated(client):
+    for path in ("/", "/static/app.js", "/static/styles.css"):
+        r = client.get(path)
+        assert r.status_code == 200 and r.headers.get("cache-control") == "no-cache", path

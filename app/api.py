@@ -386,6 +386,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     static_dir = ROOT / "static"
     if static_dir.exists():
+        @app.middleware("http")
+        async def revalidate_page_files(request, call_next):
+            # Browsers must check for new page code on every load (ETag keeps it cheap),
+            # so a deploy is visible without a hard refresh.
+            response = await call_next(request)
+            if request.url.path == "/" or request.url.path.startswith("/static/"):
+                response.headers["Cache-Control"] = "no-cache"
+            return response
+
         app.mount("/static", StaticFiles(directory=static_dir), name="static")
 
         @app.get("/")
