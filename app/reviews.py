@@ -15,8 +15,7 @@ SAMPLE_STATEMENT = (
     "Public reviews are context only and did not determine any finding."
 )
 SERPAPI_STATEMENT = (
-    "Based on the {n_returned} most recent Google reviews, collected through SerpApi "
-    "(Google's own API does not provide them). "
+    "Based on the {n_returned} most recent Google reviews, collected through SerpApi. "
     "{n_recent} are from the last 90 days; {n_negative} negative, {n_mixed} mixed. "
     "Public reviews are context only and did not determine any finding."
 )

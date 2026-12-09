@@ -140,3 +140,10 @@ async def test_recording_drops_reviewer_names_and_links(tmp_path):
     saved = json.loads((tmp_path / "places" / "serpapi_reviews.json").read_text(encoding="utf-8"))
     assert saved["reviews"][0]["authorAttribution"] == {"displayName": "Google reviewer", "uri": None}
     assert "Guest 1" not in json.dumps(saved) and "contrib" not in json.dumps(saved)
+
+
+def test_statement_does_not_comment_on_googles_api():
+    reviews = parse_reviews({"reviews": to_places_reviews([_rev(1, 2, "2026-12-01T00:00:00Z")])})
+    s = sample_statement(filter_reviews(reviews, VISIT, source="serpapi"))
+    assert "own API" not in s
+    assert s.startswith("Based on the 1 most recent Google reviews, collected through SerpApi. 1 are from the last 90 days")

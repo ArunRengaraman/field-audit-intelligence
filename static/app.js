@@ -173,7 +173,7 @@ function renderCitedReview(r) {
     : esc(r.author || 'Google user');
   return `<li class="cited-review">
     <div class="cited-meta">${evId(r.id)} <span class="rating">${esc(stars)}</span> ${bucket} ${r.recent ? '<span class="chip">last 90 days</span>' : ''}</div>
-    <blockquote>${esc(r.text)}</blockquote>
+    <blockquote>${r.text && r.text.trim() ? esc(r.text) : '<span class="muted">(star rating only, no written review)</span>'}</blockquote>
     <div class="attribution">— ${author}${r.publish_time ? `, ${esc(fmtDate(r.publish_time))}` : ''}</div>
   </li>`;
 }
@@ -226,6 +226,18 @@ export function renderGoogleSummary(rv) {
   return html;
 }
 
+/** Every review fetched for this visit, newest first, in a collapsible list (themes show only the ones they cite). */
+export function renderAllReviews(rv, opts = {}) {
+  const all = Array.isArray(rv.reviews) ? rv.reviews.slice() : [];
+  if (!all.length || opts.showReviews === false) return '';
+  all.sort((a, b) => String(b.publish_time || '').localeCompare(String(a.publish_time || '')));
+  const recent = all.filter((r) => r.recent).length;
+  return `<details class="all-reviews">
+    <summary>All ${esc(plural(all.length, 'review'))} fetched (${esc(String(recent))} from the last 90 days)</summary>
+    <ul class="cited">${all.map(renderCitedReview).join('')}</ul>
+  </details>`;
+}
+
 export function renderReviewsBody(rv, opts = {}) {
   if (!rv || rv.available === null || rv.available === undefined) {
     return '<p class="muted">Fetching public reviews… (this does not block the visit)</p>';
@@ -245,6 +257,7 @@ export function renderReviewsBody(rv, opts = {}) {
   } else {
     html += '<p class="muted small">No review themes.</p>';
   }
+  html += renderAllReviews(rv, opts);
   const via = rv.review_source === 'serpapi' ? ' · collected via SerpApi' : '';
   if (rv.google_maps_uri) {
     html += `<p class="small attribution-line"><a href="${safeUrl(rv.google_maps_uri)}" target="_blank" rel="noopener noreferrer">Reviews from Google</a>${via}${rv.fetched_at ? ` · fetched ${esc(fmtDateTime(rv.fetched_at))}` : ''}</p>`;
