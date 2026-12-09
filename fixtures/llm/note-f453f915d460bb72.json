@@ -11,21 +11,25 @@
       "evidence_id": "N-4.1",
       "options": [
         {
-          "answer": "yes_warm",
+          "answer": "acknowledged_within_30s=yes, tone=warm",
           "outcome": "Not a violation"
         },
         {
-          "answer": "yes_but_rushed_or_curt",
+          "answer": "acknowledged_within_30s=yes, tone=neutral",
+          "outcome": "Not a violation"
+        },
+        {
+          "answer": "acknowledged_within_30s=yes, tone=rushed_or_curt",
           "outcome": "Low: greeting tone finding"
         },
         {
-          "answer": "no_over_30s",
-          "outcome": "Low: acknowledgement timing finding"
+          "answer": "acknowledged_within_30s=no",
+          "outcome": "Low: greeting timing finding"
         }
       ],
-      "question": "At the bag drop, was the guest acknowledged within 30 seconds?",
+      "question": "Was the bag drop guest acknowledged within 30 seconds, and was the tone warm?",
       "standard_id": "GLF-GST-01",
-      "why": "A greeting acknowledged late or delivered curtly fails the standard (Low), while a warm, timely greeting is not a violation."
+      "why": "A rushed or curt greeting or a delayed acknowledgement fails the standard (Low), while a warm or neutral greeting within 30 seconds does not."
     }
   },
   "stage": "note",
@@ -33,6 +37,6 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 1394,
     "input_tokens": 833,
-    "output_tokens": 246
+    "output_tokens": 329
   }
 }

@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Walk through the men's restroom now and clean every surface (floors, sinks, toilets, counters), empty the bins, and restock soap, toilet paper and paper towels so all are fully supplied. Check the cleaning log and sign it with the time of each check, so there is an entry within the last 2 hours at all times. Brief the team on the full GLF-CLN-01 checklist so the men's restroom is checked against the same list as the women's.",
+        "why_it_matters": "A clean, fully stocked restroom protects guest hygiene and keeps the guest experience consistent with what guests expect from the brand."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 204,
+    "output_tokens": 220
+  }
+}

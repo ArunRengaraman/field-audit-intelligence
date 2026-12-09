@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Hold a short team huddle at the bag drop and counter to review the greeting standard: acknowledge each guest within 30 seconds with eye contact, a smile and a friendly, unhurried welcome, even when finishing another task. Practice the greeting in pairs, with a focus on pace and tone, so it sounds welcoming rather than rushed. Have a shift lead observe several arrivals at the bag drop over the next few shifts and give coaching feedback on pacing and warmth.",
+        "why_it_matters": "A warm, unhurried greeting sets the tone for the whole stay and keeps the guest experience consistent across every location in the brand."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 184,
+    "output_tokens": 235
+  }
+}

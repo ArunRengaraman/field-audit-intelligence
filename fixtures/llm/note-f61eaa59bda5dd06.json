@@ -24,17 +24,13 @@
           "outcome": "Medium: cleanliness finding"
         },
         {
-          "answer": "item_missing",
-          "outcome": "Medium: cleanliness finding (stock failure)"
-        },
-        {
-          "answer": "clean_just_untidy",
+          "answer": "none",
           "outcome": "Not a violation"
         }
       ],
-      "question": "In the men's restroom, what is the problem: fixtures, floor, odour, or stock?",
+      "question": "In the men's restroom, what is the problem: soiled fixtures, floor debris, odour, or none?",
       "standard_id": "GLF-CLN-01",
-      "why": "Messy but clean-and-stocked restrooms pass, while any soiled fixture, debris, odour or missing stock fails the standard at medium severity."
+      "why": "Any confirmed condition problem fails the standard (Medium), while a clean restroom is not a violation, so the note needs confirming."
     }
   },
   "stage": "note",
@@ -42,6 +38,6 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 1394,
     "input_tokens": 662,
-    "output_tokens": 320
+    "output_tokens": 275
   }
 }

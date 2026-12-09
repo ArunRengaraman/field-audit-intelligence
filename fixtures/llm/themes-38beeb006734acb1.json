@@ -1,0 +1,57 @@
+{
+  "model": "claude-haiku-5-5",
+  "output": {
+    "themes": [
+      {
+        "category": "operating_procedures",
+        "review_ids": [
+          "REV-11",
+          "REV-17"
+        ],
+        "theme": "Slow pace of play, round took very long"
+      },
+      {
+        "category": "operating_procedures",
+        "review_ids": [
+          "REV-11"
+        ],
+        "theme": "No Marshal visible on course during round"
+      },
+      {
+        "category": "guest_service",
+        "review_ids": [
+          "REV-17"
+        ],
+        "theme": "No drinking water or ice available on course"
+      },
+      {
+        "category": "guest_service",
+        "review_ids": [
+          "REV-17"
+        ],
+        "theme": "No beverage cart service for a long stretch"
+      },
+      {
+        "category": "guest_service",
+        "review_ids": [
+          "REV-11"
+        ],
+        "theme": "No food or beverage service available on course"
+      },
+      {
+        "category": "cart_fleet",
+        "review_ids": [
+          "REV-17"
+        ],
+        "theme": "Cart GPS geofencing alerts restricted movement on paths"
+      }
+    ]
+  },
+  "stage": "themes",
+  "usage": {
+    "cache_creation_input_tokens": 721,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 510,
+    "output_tokens": 273
+  }
+}

@@ -414,3 +414,15 @@ async def test_previsit_serpapi_failure_keeps_google_data(tmp_path, monkeypatch)
     assert snap["available"] is True and snap["review_source"] == "google"
     assert snap["review_source_error"] == "SerpApi: Invalid API key."
     assert snap["summary"] is not None and snap["n_returned"] == 0
+
+
+async def test_star_only_reviews_count_but_are_not_sent_for_themes(tmp_path):
+    llm = StubLLM(themes=ThemesResult(themes=[]))
+    ctx = _ctx(tmp_path, llm, details=SUMMARY_DETAILS)
+    _serp_fixture(ctx, [_serp_rev(1, "2026-11-20T00:00:00Z", ""),
+                        _serp_rev(2, "2026-10-20T00:00:00Z", "No water on the course.")])
+    vid = _visit(ctx, place_id="x")
+    await run_previsit(vid, ctx)
+    assert ctx.store.get_review_snapshot(vid)["n_negative"] == 2
+    (user,) = llm.users("themes")
+    assert 'id="REV-2"' in user and 'id="REV-1"' not in user

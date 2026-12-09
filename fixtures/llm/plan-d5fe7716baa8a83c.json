@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Set up a sanitiser bucket at the grill station line right away, filled to the concentration posted for the location, and confirm it with a test strip. Add a check to the opening and shift-change checklist so a labelled, in-date sanitiser bucket is in place at the line before service starts. Brief the grill team on keeping the bucket at the line throughout service and changing the solution on the posted schedule.",
+        "why_it_matters": "Having sanitiser at the line lets the team keep food-contact surfaces safe between tasks, which protects guests and keeps the standard consistent across all locations."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 215,
+    "output_tokens": 213
+  }
+}

@@ -9,21 +9,21 @@
       "evidence_id": "P-1",
       "options": [
         {
-          "answer": "No bucket present (sanitiser not_present)",
-          "outcome": "Escalated: high-severity sanitiser finding"
+          "answer": "Bucket present, strip in range",
+          "outcome": "Not a violation"
         },
         {
-          "answer": "Bucket present, reads out of range",
-          "outcome": "High: sanitiser out-of-range finding"
+          "answer": "Bucket present, strip out of range",
+          "outcome": "Medium or high: sanitiser out of range"
         },
         {
-          "answer": "Bucket present and reads in range",
-          "outcome": "Surface clean; no sanitiser finding"
+          "answer": "No bucket at grill station",
+          "outcome": "High: sanitiser not present, escalated"
         }
       ],
-      "question": "Is there a sanitiser bucket at the grill line, and was a strip read taken?",
+      "question": "Is there a sanitiser bucket anywhere at the grill station, even if out of sight?",
       "standard_id": "GLF-CLN-02",
-      "why": "A missing sanitiser bucket escalates the finding (High), while an in-range reading would clear the sanitiser criterion."
+      "why": "No sanitiser at a food-contact station escalates the finding (High); a bucket at the posted concentration is not a violation."
     }
   },
   "stage": "note",
@@ -31,6 +31,6 @@
     "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 1394,
     "input_tokens": 2375,
-    "output_tokens": 269
+    "output_tokens": 251
   }
 }

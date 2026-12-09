@@ -29,11 +29,11 @@ python -m app
 
 The Google key needs **Places API (New)** enabled. `DEMO_MODE` defaults to off when `ANTHROPIC_API_KEY` is set.
 
-**About Wolf Creek's reviews.** On 2026-12-08, Google's Places API returned Wolf Creek's rating (4.0 from 382 ratings) but no individual reviews, so the real review panel says exactly that. To show review themes and links, the sample visit can use `fixtures/places/details_synthetic.json` instead: five invented reviews, labelled synthetic in the file and badged "synthetic" in the app. Turn it on with the checkbox on the setup screen, or `SYNTHETIC_REVIEWS=1` in `.env`. The synthetic file is never used unless you ask for it.
+**About Wolf Creek's reviews.** Google's Places API (New) returns Wolf Creek's rating (4.0 from 382 ratings) and an AI review summary, but no individual reviews. The app shows both, with a link to all reviews on Google Maps. For the real, dated reviews that the 90-day filter, negative-review themes and links need, set `SERPAPI_API_KEY`: the app then fetches the newest reviews through [SerpApi](https://serpapi.com/google-maps-reviews-api) (at most 2 searches per visit, cached for 6 hours) and labels them "collected via SerpApi". SerpApi collects them from Google Maps, which Google's terms do not allow, so for production use the Google Business Profile API for BroadPeak's own listings. The recorded sample visit includes real SerpApi reviews from 2026-12-09. An opt-in synthetic review file (`fixtures/places/details_synthetic.json`, badged "synthetic") is still available.
 
 ## Deploy (Render)
 
-`render.yaml` is a Render Blueprint. In Render: **New → Blueprint**, pick this repository, and enter `ANTHROPIC_API_KEY` and `GOOGLE_MAPS_API_KEY` when asked. The hosted app is set up for a public link:
+`render.yaml` is a Render Blueprint. In Render: **New → Blueprint**, pick this repository, and enter `ANTHROPIC_API_KEY`, `GOOGLE_MAPS_API_KEY` and (optional, for real reviews) `SERPAPI_API_KEY` when asked. The hosted app is set up for a public link:
 
 - `REPLAY_FIRST=1`: the sample visit replays its recordings and costs nothing; only text a visitor types reaches the live AI.
 - `DAILY_AI_CALL_LIMIT=200`: once a day's live calls are used up, the app says so (HTTP 429) instead of spending more. At about $0.003 per call, that caps AI spend near $0.60 a day.
@@ -74,16 +74,16 @@ FastAPI app
 From the recorded sample visit (`python -m app.demo --stats`):
 
 <!-- STATS -->
-Measured on 2026-12-08 by recording the sample visit live (`python -m app.demo --record`; prices are list prices per million tokens, as set in `app/demo.py`).
+Measured on 2026-12-09 by recording the sample visit live (`python -m app.demo --record`; prices are list prices per million tokens, as set in `app/demo.py`).
 
 | Stage | Model | Calls | Median latency | Cost |
 |---|---|---|---|---|
-| themes | claude-haiku-5-5 | 1 | 6.4 s | $0.0001 |
-| note | claude-haiku-5-5 | 7 | 2.0 s | $0.0028 |
-| assess | claude-sonnet-5-5 | 1 | 7.4 s | $0.0264 |
-| link | claude-haiku-5-5 | 1 | 2.2 s | $0.0002 |
-| plan | claude-sonnet-5-5 | 7 | 3.0 s | $0.0273 |
-| **Total** | | **17** | | **$0.057** |
+| themes | claude-haiku-5-5 | 1 | 6.0 s | $0.0003 |
+| note | claude-haiku-5-5 | 7 | 1.4 s | $0.0027 |
+| assess | claude-sonnet-5-5 | 1 | 7.6 s | $0.0268 |
+| link | claude-haiku-5-5 | 1 | 3.9 s | $0.0005 |
+| plan | claude-sonnet-5-5 | 7 | 2.9 s | $0.0282 |
+| **Total** | | **17** | | **$0.058** |
 
 - Note probes answer in about 2 s, the target while the consultant is walking.
 - The 7 action-plan calls run in parallel, so sign-off takes about as long as one call.
@@ -100,7 +100,7 @@ python -m pytest tests/eval --live  # re-run the 15 golden eval cases live and r
 
 ## Known limitations
 
-- **Google returns at most 5 reviews per place.** The design states the sample size every time. In production, use the Google Business Profile API for BroadPeak's own listings.
+- **Google's Places API returns no individual reviews for Wolf Creek** (at most 5 when it does). Real reviews come from SerpApi when configured, and the sample size and source are stated every time. In production, use the Google Business Profile API for BroadPeak's own listings.
 - **The standards are a sample set.** Real brand standards would go in as new YAML files plus their own eval cases.
 - **No authentication or roles.** The consultant's name is typed in.
 - **Disputes are recorded, not resolved.** There is no dispute workflow.

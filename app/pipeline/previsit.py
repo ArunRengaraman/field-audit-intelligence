@@ -109,7 +109,8 @@ async def _fetch(visit: dict, ctx: Ctx) -> tuple[dict, list[Review], object]:
             for r in reviews
         ],
     }
-    return snapshot, f.negative + f.mixed, f
+    # star-only reviews count in the numbers, but have no words to summarise into themes
+    return snapshot, [r for r in f.negative + f.mixed if r.text.strip()], f
 
 
 async def run_previsit(visit_id: int, ctx: Ctx) -> dict:

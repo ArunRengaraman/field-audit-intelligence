@@ -1,46 +1,46 @@
 {
   "llm_calls": 17,
-  "total_cost_usd": 0.0568,
+  "total_cost_usd": 0.0584,
   "per_stage": {
     "themes": {
       "calls": 1,
-      "input_tokens": 937,
-      "output_tokens": 104,
-      "cost_usd": 0.00015,
+      "input_tokens": 1231,
+      "output_tokens": 273,
+      "cost_usd": 0.00026,
       "model": "claude-haiku-5-5",
-      "median_latency_ms": 6383
+      "median_latency_ms": 5967
     },
     "note": {
       "calls": 7,
       "input_tokens": 20363,
-      "output_tokens": 1441,
-      "cost_usd": 0.00276,
+      "output_tokens": 1252,
+      "cost_usd": 0.00266,
       "model": "claude-haiku-5-5",
-      "median_latency_ms": 1971
+      "median_latency_ms": 1385
     },
     "assess": {
       "calls": 1,
-      "input_tokens": 7552,
-      "output_tokens": 1127,
-      "cost_usd": 0.02637,
+      "input_tokens": 7554,
+      "output_tokens": 1169,
+      "cost_usd": 0.0268,
       "model": "claude-sonnet-5-5",
-      "median_latency_ms": 7432
+      "median_latency_ms": 7642
     },
     "link": {
       "calls": 1,
-      "input_tokens": 1094,
-      "output_tokens": 173,
-      "cost_usd": 0.0002,
+      "input_tokens": 1211,
+      "output_tokens": 681,
+      "cost_usd": 0.00046,
       "model": "claude-haiku-5-5",
-      "median_latency_ms": 2194
+      "median_latency_ms": 3858
     },
     "plan": {
       "calls": 7,
-      "input_tokens": 6302,
-      "output_tokens": 1472,
-      "cost_usd": 0.02732,
+      "input_tokens": 6344,
+      "output_tokens": 1553,
+      "cost_usd": 0.02822,
       "model": "claude-sonnet-5-5",
-      "median_latency_ms": 2962
+      "median_latency_ms": 2868
     }
   },
   "findings": [
@@ -83,29 +83,29 @@
   "probes": [
     {
       "standard_id": "GLF-CLN-03",
-      "question": "Near the register: loose debris, a wet spill, stains, or only scuffs?",
+      "question": "Near the register, what is on the floor: loose debris, a wet spill, or a stain?",
       "status": "answered"
     },
     {
       "standard_id": "GLF-CLN-01",
-      "question": "In the men's restroom, what is the problem: fixtures, floor, odour, or stock?",
+      "question": "In the men's restroom, what is the problem: soiled fixtures, floor debris, odour, or none?",
       "status": "skipped"
     },
     {
       "standard_id": "GLF-GST-01",
-      "question": "At the bag drop, was the guest acknowledged within 30 seconds?",
+      "question": "Was the bag drop guest acknowledged within 30 seconds, and was the tone warm?",
       "status": "open"
     },
     {
       "standard_id": "GLF-CLN-02",
-      "question": "Is there a sanitiser bucket at the grill line, and was a strip read taken?",
+      "question": "Is there a sanitiser bucket anywhere at the grill station, even if out of sight?",
       "status": "open"
     }
   ],
   "reviews": {
     "available": true,
-    "n_returned": 5,
-    "n_recent": 4,
+    "n_returned": 30,
+    "n_recent": 19,
     "n_negative": 2,
     "n_mixed": 1,
     "reason": null

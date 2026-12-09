@@ -112,5 +112,8 @@ async def fetch_serpapi_reviews(place_id: str, settings: Settings, visit_date: d
     _CACHE[cache_key] = (time.monotonic(), out)
     if settings.record:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        # Recordings are committed to a public repo: keep the review text, drop who wrote it.
+        anon = {**out, "reviews": [{**r, "authorAttribution": {"displayName": "Google reviewer", "uri": None}}
+                                   for r in out["reviews"]]}
+        path.write_text(json.dumps(anon, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return out

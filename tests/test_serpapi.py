@@ -126,3 +126,17 @@ async def test_live_fetch_is_cached_for_hours(tmp_path):
     assert len(calls) == 1
     await fetch_serpapi_reviews("OTHER", _settings(tmp_path), VISIT, transport=t)
     assert len(calls) == 2
+
+
+async def test_recording_drops_reviewer_names_and_links(tmp_path):
+    from app import serpapi
+    serpapi._CACHE.clear()
+
+    def handler(request):
+        return httpx.Response(200, json={"reviews": [_rev(1, 2, "2026-12-01T00:00:00Z")]})
+
+    live = await fetch_serpapi_reviews("PID", _settings(tmp_path, record=True), VISIT, transport=httpx.MockTransport(handler))
+    assert live["reviews"][0]["authorAttribution"]["displayName"] == "Guest 1"  # live view keeps attribution
+    saved = json.loads((tmp_path / "places" / "serpapi_reviews.json").read_text(encoding="utf-8"))
+    assert saved["reviews"][0]["authorAttribution"] == {"displayName": "Google reviewer", "uri": None}
+    assert "Guest 1" not in json.dumps(saved) and "contrib" not in json.dumps(saved)

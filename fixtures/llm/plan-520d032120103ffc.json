@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "1) Book a licensed fire protection vendor to service the cart barn extinguisher by charger bank A (or replace it with a serviced unit) and make sure a new annual service tag is attached. 2) Inspect that extinguisher now, confirm it is unobstructed with the gauge in the green, and initial and date the monthly check tag. 3) Add the cart barn extinguisher to the monthly safety check routine, with a named person who initials the tag each month, and check the other extinguishers' tags at the same time.",
+        "why_it_matters": "Current tags show the extinguisher has been inspected and will work in an emergency near the charging equipment, which protects guests and staff and keeps safety standards consistent across the brand."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 274,
+    "output_tokens": 257
+  }
+}

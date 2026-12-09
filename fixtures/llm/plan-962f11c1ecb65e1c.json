@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Schedule at least two team members at the pro shop counter during peak tee-time arrival periods so a single person is not handling check-in for several groups at once. Set up a simple queue routine: greet each waiting group, collect names for the tee sheet, and complete check-in for the next group while earlier guests finish payment or questions. Time a sample of check-ins during the next busy period and review with the team to confirm guests are checked in within 5 minutes.",
+        "why_it_matters": "Checking guests in within 5 minutes keeps tee times on schedule and gives every guest a smooth, consistent start to their round."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 193,
+    "output_tokens": 219
+  }
+}

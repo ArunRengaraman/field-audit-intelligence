@@ -1,0 +1,19 @@
+{
+  "model": "claude-sonnet-5-5",
+  "output": {
+    "actions": [
+      {
+        "finding_id": 1,
+        "what_to_do": "Repaint the faded parking lot lines and any painted parking markings so they are clearly visible, using the brand-approved paint color and layout. After repainting, walk the lot from the entrance at 30 feet to confirm the lines and markings read clearly. Add a periodic check of parking lot paint to your regular facility walk-through so fading is caught early.",
+        "why_it_matters": "Clear parking markings help guests park safely and find their way to the entrance, and they keep the location looking well maintained and consistent with the brand."
+      }
+    ]
+  },
+  "stage": "plan",
+  "usage": {
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 187,
+    "output_tokens": 193
+  }
+}
