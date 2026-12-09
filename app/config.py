@@ -23,6 +23,7 @@ class Settings:
     db_path: Path
     fixtures_dir: Path
     standards_dir: Path
+    serpapi_api_key: str | None = None  # real dated reviews via SerpApi (Places returns none)
     replay_first: bool = False  # live mode: use a recording when one exists for the exact prompt
     daily_live_call_limit: int | None = None  # cap on live AI calls per UTC day (hosted demo)
     model_fast: str = MODEL_FAST
@@ -52,6 +53,7 @@ def get_settings(load_env: bool = True) -> Settings:
         db_path=Path(os.environ.get("DB_PATH", ROOT / "data" / "audit.db")),
         fixtures_dir=Path(os.environ.get("FIXTURES_DIR", ROOT / "fixtures")),
         standards_dir=ROOT / "standards",
+        serpapi_api_key=os.environ.get("SERPAPI_API_KEY") or None,
         replay_first=bool(_flag("REPLAY_FIRST")),
         daily_live_call_limit=int(os.environ["DAILY_AI_CALL_LIMIT"]) if os.environ.get("DAILY_AI_CALL_LIMIT", "").strip() else None,
     )

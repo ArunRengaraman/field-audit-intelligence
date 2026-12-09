@@ -7,6 +7,8 @@ from app.llm import LLMError, load_prompt, wrap_reviews
 from app.models import Review, ThemesResult
 from app.pipeline import Ctx
 from app.places import PlacesError, fetch_details, resolve_place_id
+from app.serpapi import SerpApiError, fetch_serpapi_reviews
+from app.serpapi import _fixture_path as _serp_fixture
 from app.reviews import filter_reviews, parse_reviews, sample_statement, unavailable_statement
 
 SINGLE_REVIEW_PREFIX = "One guest reported: "
@@ -46,12 +48,19 @@ def review_summary(details: dict) -> dict | None:
             "reviews_uri": s.get("reviewsUri"), "flag_uri": s.get("flagContentUri")}
 
 
+def _as_date(d):
+    from datetime import date
+    return d if isinstance(d, date) and not isinstance(d, datetime) else (
+        d.date() if isinstance(d, datetime) else date.fromisoformat(str(d)[:10]))
+
+
 def _unavailable(reason: str, place_id: str | None) -> dict:
     return {
         "available": False, "synthetic": False, "fetched_at": _now(), "place_id": place_id,
         "google_maps_uri": None, "reason": reason, "n_returned": 0, "n_recent": 0, "n_negative": 0,
         "n_mixed": 0, "statement": unavailable_statement(reason), "reviews": [],
         "rating": None, "user_rating_count": None, "summary": None,
+        "review_source": "google", "review_source_error": None,
     }
 
 
@@ -63,8 +72,18 @@ async def _fetch(visit: dict, ctx: Ctx) -> tuple[dict, list[Review], object]:
         place_id = await resolve_place_id(query, ctx.settings)
         ctx.store.set_place_id(loc["id"], place_id)
     details = await fetch_details(place_id, ctx.settings)
+    source, source_error = "google", None
+    # Places returns no individual reviews today; SerpApi supplies real, dated ones when set up.
+    # An explicit choice of synthetic reviews always wins.
+    if not details.get("synthetic") and (ctx.settings.serpapi_api_key or _serp_fixture(ctx.settings).exists()):
+        try:
+            serp = await fetch_serpapi_reviews(place_id, ctx.settings, _as_date(visit["visit_date"]))
+            details = {**details, "reviews": serp["reviews"]}
+            source = "serpapi"
+        except SerpApiError as err:
+            source_error = err.reason
     reviews = parse_reviews(details)
-    f = filter_reviews(reviews, visit["visit_date"])
+    f = filter_reviews(reviews, visit["visit_date"], source=source)
     negative = {r.id for r in f.negative}
     mixed = {r.id for r in f.mixed}
     recent = {r.id for r in f.recent}
@@ -82,6 +101,8 @@ async def _fetch(visit: dict, ctx: Ctx) -> tuple[dict, list[Review], object]:
         "rating": details.get("rating"),
         "user_rating_count": details.get("userRatingCount"),
         "summary": review_summary(details),
+        "review_source": source,
+        "review_source_error": source_error,
         "reviews": [
             {**r.model_dump(mode="json"), "recent": r.id in recent,
              "bucket": "negative" if r.id in negative else "mixed" if r.id in mixed else "other"}

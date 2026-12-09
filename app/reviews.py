@@ -14,6 +14,13 @@ SAMPLE_STATEMENT = (
     "{n_recent} are from the last 90 days; {n_negative} negative, {n_mixed} mixed. "
     "Public reviews are context only and did not determine any finding."
 )
+SERPAPI_STATEMENT = (
+    "Based on the {n_returned} most recent Google reviews, collected through SerpApi "
+    "(Google's own API does not provide them). "
+    "{n_recent} are from the last 90 days; {n_negative} negative, {n_mixed} mixed. "
+    "Public reviews are context only and did not determine any finding."
+)
+SERPAPI_ZERO_NEGATIVE = "No negative reviews among the {n_recent} from the last 90 days."
 ZERO_NEGATIVE = "No negative reviews among the {n_returned} Google returned."
 UNAVAILABLE = "Public reviews unavailable for this visit ({reason})."
 
@@ -24,6 +31,7 @@ class ReviewFilter:
     negative: list[Review] = field(default_factory=list)  # subset of recent, rating <= 2
     mixed: list[Review] = field(default_factory=list)  # subset of recent, rating == 3
     n_returned: int = 0
+    source: str = "google"  # "google" (Places API) or "serpapi"
 
 
 _FRACTION = re.compile(r"\.(\d+)")
@@ -69,7 +77,7 @@ def _is_recent(review: Review, visit_date: date) -> bool:
     return -1 <= delta <= RECENT_DAYS
 
 
-def filter_reviews(reviews: list[Review], visit_date: date | datetime) -> ReviewFilter:
+def filter_reviews(reviews: list[Review], visit_date: date | datetime, source: str = "google") -> ReviewFilter:
     if isinstance(visit_date, datetime):
         visit_date = visit_date.date()
     recent = [r for r in reviews if _is_recent(r, visit_date)]
@@ -78,6 +86,7 @@ def filter_reviews(reviews: list[Review], visit_date: date | datetime) -> Review
         negative=[r for r in recent if r.rating <= 2],
         mixed=[r for r in recent if r.rating == 3],
         n_returned=len(reviews),
+        source=source,
     )
 
 
@@ -86,6 +95,12 @@ NONE_RETURNED = ("Google returned no individual reviews for this place (Google d
 
 
 def sample_statement(f: ReviewFilter) -> str:
+    if f.source == "serpapi":
+        s = SERPAPI_STATEMENT.format(n_returned=f.n_returned, n_recent=len(f.recent),
+                                     n_negative=len(f.negative), n_mixed=len(f.mixed))
+        if not f.negative:
+            s += " " + SERPAPI_ZERO_NEGATIVE.format(n_recent=len(f.recent))
+        return s
     if f.n_returned == 0:
         return NONE_RETURNED
     s = SAMPLE_STATEMENT.format(

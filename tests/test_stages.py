@@ -1,4 +1,5 @@
 """Stages 0, 1, 2: pre-visit themes, note/probe, assessment."""
+from dataclasses import replace
 import json
 import shutil
 from datetime import date
@@ -368,3 +369,48 @@ async def test_previsit_without_summary_has_none(tmp_path):
     vid = _visit(ctx, place_id="x")
     await run_previsit(vid, ctx)
     assert ctx.store.get_review_snapshot(vid)["summary"] is None
+
+
+def _serp_fixture(ctx, reviews):
+    path = ctx.settings.fixtures_dir / "places" / "serpapi_reviews.json"
+    path.write_text(json.dumps({"source": "serpapi", "fetched_at": "2026-12-09T00:00:00Z",
+                                "place_info": {"rating": 4.0, "reviews": 382}, "reviews": reviews}), encoding="utf-8")
+
+
+def _serp_rev(rating, iso, text):
+    return {"rating": rating, "text": {"text": text, "languageCode": "en"}, "publishTime": iso,
+            "authorAttribution": {"displayName": "Guest", "uri": None}}
+
+
+async def test_previsit_uses_serpapi_reviews_when_set_up(tmp_path):
+    llm = StubLLM(themes=ThemesResult(themes=[
+        ReviewTheme(theme="Slow check-in", review_ids=["REV-1", "REV-2"], category="operating_procedures")]))
+    ctx = _ctx(tmp_path, llm, details=SUMMARY_DETAILS)
+    _serp_fixture(ctx, [_serp_rev(2, "2026-11-20T00:00:00Z", "Slow check-in."),
+                        _serp_rev(1, "2026-10-20T00:00:00Z", "Waited 20 minutes to check in."),
+                        _serp_rev(5, "2026-11-25T00:00:00Z", "Great greens.")])
+    vid = _visit(ctx, place_id="x")
+    await run_previsit(vid, ctx)
+    snap = ctx.store.get_review_snapshot(vid)
+    assert snap["review_source"] == "serpapi"
+    assert (snap["n_returned"], snap["n_recent"], snap["n_negative"]) == (3, 3, 2)
+    assert snap["statement"].startswith("Based on the 3 most recent Google reviews, collected through SerpApi")
+    assert snap["summary"]["text"] == "People say the greens are fast."  # Google's summary still shown
+    assert [t["theme"] for t in ctx.store.list_themes(vid)] == ["Slow check-in"]
+
+
+async def test_previsit_serpapi_failure_keeps_google_data(tmp_path, monkeypatch):
+    from app.pipeline import previsit
+    from app.serpapi import SerpApiError
+
+    async def fail(*a, **k):
+        raise SerpApiError("SerpApi: Invalid API key.")
+    monkeypatch.setattr(previsit, "fetch_serpapi_reviews", fail)
+    ctx = _ctx(tmp_path, StubLLM(), details=SUMMARY_DETAILS)
+    ctx.settings = replace(ctx.settings, serpapi_api_key="bad")
+    vid = _visit(ctx, place_id="x")
+    await run_previsit(vid, ctx)
+    snap = ctx.store.get_review_snapshot(vid)
+    assert snap["available"] is True and snap["review_source"] == "google"
+    assert snap["review_source_error"] == "SerpApi: Invalid API key."
+    assert snap["summary"] is not None and snap["n_returned"] == 0

@@ -234,6 +234,7 @@ export function renderReviewsBody(rv, opts = {}) {
   if (rv.synthetic) html += `<p>${synthBadge()} <span class="small muted">These reviews are fabricated for the demo and are clearly labelled.</span></p>`;
   html += `<p class="statement">${esc(rv.statement)}</p>`;
   if (rv.available === false) return html;
+  if (rv.review_source_error) html += `<p class="small muted">Recent individual reviews could not be fetched (${esc(rv.review_source_error)}).</p>`;
   html += renderGoogleSummary(rv);
   const all = Array.isArray(rv.themes) ? rv.themes : [];
   const themes = opts.categories ? all.filter((t) => opts.categories.has(t.category)) : all;
@@ -244,10 +245,11 @@ export function renderReviewsBody(rv, opts = {}) {
   } else {
     html += '<p class="muted small">No review themes.</p>';
   }
+  const via = rv.review_source === 'serpapi' ? ' · collected via SerpApi' : '';
   if (rv.google_maps_uri) {
-    html += `<p class="small attribution-line"><a href="${safeUrl(rv.google_maps_uri)}" target="_blank" rel="noopener noreferrer">Reviews from Google</a>${rv.fetched_at ? ` · fetched ${esc(fmtDateTime(rv.fetched_at))}` : ''}</p>`;
+    html += `<p class="small attribution-line"><a href="${safeUrl(rv.google_maps_uri)}" target="_blank" rel="noopener noreferrer">Reviews from Google</a>${via}${rv.fetched_at ? ` · fetched ${esc(fmtDateTime(rv.fetched_at))}` : ''}</p>`;
   } else {
-    html += '<p class="small attribution-line">Reviews from Google</p>';
+    html += `<p class="small attribution-line">Reviews from Google${via}</p>`;
   }
   return html;
 }
