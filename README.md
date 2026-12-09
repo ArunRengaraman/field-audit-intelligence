@@ -38,6 +38,8 @@ Public reviews from the last 90 days are summarised into themes and linked to fi
 
 Built with FastAPI, SQLite and plain JavaScript, using Claude Haiku 5.5 and Sonnet 5.5.
 
+![Runtime architecture: the browser app calls a FastAPI service that runs the audit pipeline, calls Claude through one LLM gateway, looks up Google Places and SerpApi, stores visits in SQLite and saves released reports to GitHub](docs/architecture.svg)
+
 ## Deploy
 
 `render.yaml` is a Render Blueprint: in Render, choose **New → Blueprint**, pick this repository and enter the keys. Released reports are saved to the `reports` branch, so they survive restarts.
