@@ -1,5 +1,5 @@
 // Field Audit Intelligence — single-page front end (vanilla JS, no build step).
-// Routes: #/  #/walk/{id}  #/review/{id}  #/report/{id}  #/trail/{findingId}  #/reports  #/reports/{file}
+// Routes: #/  #/walk/{id}  #/review/{id}  #/report/{id}  #/trail/{findingId}  #/why/{findingId}  #/reports  #/reports/{file}
 // Every piece of server text goes through esc() before it touches innerHTML.
 
 // ---------------------------------------------------------------------------
@@ -185,9 +185,10 @@ function renderTheme(theme, rv, opts) {
   const count = (theme.review_ids || []).length;
   const linkHtml = links.map((l) => {
     const wording = l.wording || LINK_WORDING[l.link_type] || '';
-    const findingLink = l.finding_id !== null && l.finding_id !== undefined
-      ? ` <a href="#/trail/${encodeURIComponent(l.finding_id)}">Related finding #${esc(l.finding_id)}</a>`
-      : '';
+    const route = opts.trail === undefined ? 'trail' : opts.trail;  // 'why' on the franchisee report; null in saved copies
+    const findingLink = l.finding_id === null || l.finding_id === undefined ? ''
+      : route ? ` <a href="#/${route}/${encodeURIComponent(l.finding_id)}">Related finding #${esc(l.finding_id)}</a>`
+        : ` Related finding #${esc(l.finding_id)}`;
     return `<li class="link link-${esc(l.link_type)}">${esc(wording)}${findingLink}</li>`;
   }).join('');
   return `<li class="theme">
@@ -708,7 +709,7 @@ function renderActionCard(f, ui) {
       <dt>Due</dt><dd>${d ? `<strong>${esc(d.due)}</strong>${d.contain_by ? ` · contain by <strong>${esc(d.contain_by)}</strong>` : ''}<br><span class="small muted">Rule: ${esc(d.rule)}</span>` : 'No deadline set'}</dd>
     </dl>
     ${f.consultant_decision === 'edited' ? `<p class="small muted">Severity set by the consultant${f.decision_reason ? `: ${esc(f.decision_reason)}` : ''}.</p>` : ''}
-    ${ui.archived ? '' : `<div class="card-foot">${dispute} <a class="small" href="#/trail/${encodeURIComponent(f.id)}">Why?</a></div>`}
+    ${ui.archived ? '' : `<div class="card-foot">${dispute} <a class="small" href="#/why/${encodeURIComponent(f.id)}">Why?</a></div>`}
   </article>`;
 }
 
@@ -724,7 +725,7 @@ export function renderReport(report, ui = {}) {
     ? `This visit found ${plural(scored, 'item')} needing corrective action${sevCount('critical') ? `, including ${plural(sevCount('critical'), 'critical item')}` : ''}. ${plural(sevCount('observations'), 'observation')} ${sevCount('observations') === 1 ? 'is' : 'are'} noted but not scored.`
     : `No corrective actions from this visit. ${plural(sevCount('observations'), 'observation')} noted but not scored.`;
   const allFindings = [...actions, ...observations, ...notAssessed];
-  const why = (f, label = 'Why?') => (ui.archived ? '' : `<a href="#/trail/${encodeURIComponent(f.id)}">${label}</a>`);
+  const why = (f, label = 'Why?') => (ui.archived ? '' : `<a href="#/why/${encodeURIComponent(f.id)}">${label}</a>`);
   const nav = ui.archived
     ? `<nav class="visit-nav no-print" aria-label="Reports"><a href="#/reports">← Past reports</a></nav>
        <div class="banner banner-info no-print" role="status"><p>Saved copy from GitHub${report.released_at ? `, released ${esc(fmtDateTime(report.released_at))}` : ''}. Disputes and the audit trail are only available while the visit is still on the live server. Reviewer names are removed in saved copies.</p></div>`
@@ -770,11 +771,11 @@ export function renderReport(report, ui = {}) {
     </section>
     <section class="card sentiment">
       <h2>Public sentiment (context only)</h2>
-      ${renderReviewsBody(report.reviews, { categories: null })}
+      ${renderReviewsBody(report.reviews, { categories: null, trail: ui.archived ? null : 'why' })}
     </section>
     ${ui.archived ? '' : `<footer class="report-foot">
       <p><strong>Every finding links to its audit trail.</strong></p>
-      ${allFindings.length ? `<ul class="compact-list small">${allFindings.map((f) => `<li><a href="#/trail/${encodeURIComponent(f.id)}">Why? #${esc(f.id)}</a> ${f.standard_id ? esc(f.standard_id) : 'No matching standard'}</li>`).join('')}</ul>` : ''}
+      ${allFindings.length ? `<ul class="compact-list small">${allFindings.map((f) => `<li><a href="#/why/${encodeURIComponent(f.id)}">Why? #${esc(f.id)}</a> ${f.standard_id ? esc(f.standard_id) : 'No matching standard'}</li>`).join('')}</ul>` : ''}
     </footer>`}
   </section>`;
 }
@@ -938,6 +939,7 @@ async function router() {
     else if (name === 'review' && id) await showReview(id, seq);
     else if (name === 'report' && id) await showReport(id, seq);
     else if (name === 'trail' && id) await showTrail(id, seq);
+    else if (name === 'why' && id) await showTrail(id, seq, 'franchisee');
     else if (name === 'reports' && id) await showSavedReport(decodeURIComponent(id), seq);
     else if (name === 'reports') await showReportList(seq);
     else render('<section class="screen"><p>Page not found.</p><a class="btn" href="#/">Home</a></section>');
@@ -1117,7 +1119,10 @@ async function showWalk(id, seq) {
   };
 
   handlers['retry-note'] = async () => {
-    if (ui.lastNote) await sendNote(ui.lastNote);
+    if (!ui.lastNote) return;
+    // The note was already saved; retry only the AI step on that evidence, so it is not recorded twice.
+    const ids = ui.noteMsg && ui.noteMsg.ids && ui.noteMsg.ids.length ? ui.noteMsg.ids : null;
+    await sendNote(ids ? { ...ui.lastNote, retry_ids: ids } : ui.lastNote);
   };
 
   const answer = async (probeId, value) => {
@@ -1289,8 +1294,8 @@ async function showReport(id, seq) {
 }
 
 // ---- trail ----
-async function showTrail(id, seq) {
-  const trail = await api(`/api/findings/${encodeURIComponent(id)}/trail`);
+async function showTrail(id, seq, audience = 'consultant') {
+  const trail = await api(`/api/findings/${encodeURIComponent(id)}/trail?audience=${audience}`);
   if (seq !== routeSeq) return;
   render(renderTrail(trail));
   handlers.back = () => { if (history.length > 1) history.back(); else go('#/'); };

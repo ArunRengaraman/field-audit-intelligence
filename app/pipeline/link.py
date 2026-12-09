@@ -1,6 +1,8 @@
 """Stage 4: link review themes to findings, with the link rules enforced in code."""
 from __future__ import annotations
 
+import asyncio
+
 import re
 
 from app.llm import load_prompt
@@ -85,6 +87,7 @@ def enforce_links(result: LinkResult | None, themes: list[dict], findings: list[
             link["finding_id"] = None
         elif theme_cat is None or target is None or target["category"] != theme_cat:
             link.update(link_type="no_matching_finding", finding_id=None, rationale=DOWNGRADED_RATIONALE)
+        link["rationale"] = real_finding_numbers(link["rationale"], by_n)
         if OVERSTATING.search(link["rationale"] or ""):
             link["rationale"] = NEUTRAL_RATIONALE
         chosen[lk.theme_index] = link
@@ -93,7 +96,36 @@ def enforce_links(result: LinkResult | None, themes: list[dict], findings: list[
             for i, t in enumerate(themes)]
 
 
+_FINDING_NUMBER = re.compile(r"\b([Ff])inding\s*#?(\d+)\b")
+_BRACKET_NUMBER = re.compile(r"\[(\d+)\]")
+
+
+def real_finding_numbers(text: str | None, by_n: dict[int, dict]) -> str | None:
+    """The AI sees findings as [1], [2], ...; show the finding numbers the app displays instead."""
+    if not text:
+        return text
+
+    def word(m: re.Match) -> str:
+        f = by_n.get(int(m.group(2)))
+        return f"{m.group(1)}inding #{f['id']}" if f else m.group(0)
+
+    def bracket(m: re.Match) -> str:
+        f = by_n.get(int(m.group(1)))
+        return f"finding #{f['id']}" if f else m.group(0)
+
+    return _BRACKET_NUMBER.sub(bracket, _FINDING_NUMBER.sub(word, text))
+
+
+_LINK_LOCKS: dict[int, asyncio.Lock] = {}
+
+
 async def run_link(visit_id: int, ctx: Ctx, confirmed_only: bool) -> list[dict]:
+    # Ending the visit and late-arriving review themes can both link; one at a time, each reading the latest themes.
+    async with _LINK_LOCKS.setdefault(visit_id, asyncio.Lock()):
+        return await _run_link(visit_id, ctx, confirmed_only)
+
+
+async def _run_link(visit_id: int, ctx: Ctx, confirmed_only: bool) -> list[dict]:
     themes = ctx.store.list_themes(visit_id)
     if not themes:
         ctx.store.save_links(visit_id, [])

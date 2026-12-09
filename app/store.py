@@ -214,6 +214,14 @@ class Store:
         d["model_ids"] = _loads(d["model_ids"])
         return d
 
+    def recover_interrupted(self) -> list[int]:
+        """Visits left in `assessing` by a restart mid-assessment go back to `in_progress` so they can be ended again."""
+        ids = [r["id"] for r in self._all("SELECT id FROM visit WHERE status = 'assessing'")]
+        for vid in ids:
+            self.set_visit_status(vid, "in_progress")
+            self.log_event(vid, "assessment_interrupted", {"note": "server restarted during assessment; end the visit again"})
+        return ids
+
     def set_visit_status(self, visit_id: int, status: str) -> None:
         if status not in VISIT_STATUSES:
             raise InvalidTransition(f"unknown status {status!r}")

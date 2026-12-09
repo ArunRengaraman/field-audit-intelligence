@@ -275,3 +275,14 @@ def test_overstating_rationale_is_replaced_in_code():
     out = enforce_links(res, themes, findings)
     assert [l["rationale"] for l in out] == [NEUTRAL_RATIONALE, NEUTRAL_RATIONALE]
     assert out[0]["finding_id"] == 7
+
+
+def test_rationale_numbers_are_rewritten_to_real_finding_ids():
+    from app.pipeline.link import enforce_links
+    themes = [{"theme": "Old extinguishers", "category": "safety"}]
+    findings = [{"id": 41, "n": 1, "category": "safety", "zones": ["cart_barn"], "standard_title": "Extinguishers"},
+                {"id": 46, "n": 6, "category": "safety", "zones": ["cart_barn"], "standard_title": "Exits"}]
+    res = LinkResult(links=[ThemeLink(theme_index=0, link_type="related_category", finding_id=6,
+                                      rationale="Same area as finding 6 and [1], unlike Finding #1.")])
+    (link,) = enforce_links(res, themes, findings)
+    assert link["rationale"] == "Same area as finding #46 and finding #41, unlike Finding #41."

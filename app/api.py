@@ -48,6 +48,7 @@ class NoteIn(BaseModel):
     zone: str
     text: str = Field(min_length=1, max_length=2000)
     kind: Literal["note", "photo"] = "note"
+    retry_ids: list[str] | None = Field(default=None, max_length=50)  # re-run the AI on already-saved evidence
 
 
 class ProbeAnswerIn(BaseModel):
@@ -81,6 +82,7 @@ class SampleIn(BaseModel):
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     store = Store(settings.db_path)
+    store.recover_interrupted()
     registry = Registry.from_settings(settings)
     ctx = Ctx(settings=settings, store=store, registry=registry, llm=LLM(settings, store=store))
     if not store.list_locations():
@@ -230,7 +232,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(422, "Unknown zone")
         if not body.text.strip():
             raise HTTPException(422, "Note is empty")
-        result = await process_note(visit_id, body.zone, body.text.strip(), body.kind, ctx)
+        try:
+            result = await process_note(visit_id, body.zone, body.text.strip(), body.kind, ctx, retry_ids=body.retry_ids)
+        except ValueError as err:
+            raise HTTPException(422, str(err))
         if result.get("ai_error_kind") == "not_recorded":
             return JSONResponse(status_code=409, content={
                 "detail": NOT_RECORDED_COPY, "evidence": [e if isinstance(e, dict) else e.model_dump() for e in result["evidence"]]})
@@ -389,9 +394,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"ok": True}
 
     @app.get("/api/findings/{finding_id}/trail")
-    def trail(finding_id: int):
+    def trail(finding_id: int, audience: Literal["consultant", "franchisee"] = "consultant"):
         f = finding_or_404(finding_id)
         vid = f["visit_id"]
+        franchisee = audience == "franchisee"
+        if franchisee:
+            # The franchisee sees only what the consultant released, never internal drafting steps.
+            require_status(visit_or_404(vid), "released", action="view why a finding was made")
+            if f["consultant_decision"] not in ("confirmed", "edited") and f["status"] != "not_assessed":
+                raise HTTPException(404, "Finding not found")
         units = {u.id: u for u in store.list_evidence(vid)}
         cited = [e["evidence_id"] for e in f["evidence"]]
         probes = [p for p in store.list_probes(vid)
@@ -399,7 +410,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                   or (f["standard_id"] and p["standard_id"] == f["standard_id"])]
         s = registry.get(f["standard_id"])
         events = [{"kind": e["kind"], "created_at": e["created_at"], "payload": e["payload"],
-                   "finding_id": e["finding_id"]} for e in store.list_events(vid, finding_id=finding_id)]
+                   "finding_id": e["finding_id"]} for e in store.list_events(vid, finding_id=finding_id)
+                  if not franchisee or e["finding_id"] == finding_id]
         links = [l for l in reviews_out(vid).get("links", []) if l["finding_id"] == finding_id]
         return {"finding": finding_out(f, units), "standard": std_out(s) if s else None,
                 "evidence_units": [units[i].model_dump() for i in cited if i in units], "probes": probes,

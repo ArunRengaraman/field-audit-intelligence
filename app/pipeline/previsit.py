@@ -137,4 +137,17 @@ async def run_previsit(visit_id: int, ctx: Ctx) -> dict:
         except Exception as err:
             ctx.store.log_event(visit_id, "themes_failed", {"kind": "unexpected", "message": type(err).__name__})
     ctx.store.save_themes(visit_id, themes)
+    await _link_if_visit_already_ended(visit_id, ctx)
     return {**snapshot, "themes": themes}
+
+
+async def _link_if_visit_already_ended(visit_id: int, ctx: Ctx) -> None:
+    """If the consultant ended the visit before the reviews arrived, linking already ran on no themes: run it again."""
+    from app.pipeline.link import run_link
+    status = (ctx.store.get_visit(visit_id) or {}).get("status")
+    if status not in ("draft", "signed", "released"):
+        return  # still walking or assessing: ending the visit links with these themes
+    try:
+        await run_link(visit_id, ctx, confirmed_only=status != "draft")
+    except LLMError as err:  # links are context only
+        ctx.store.log_event(visit_id, "link_failed", {"error": err.kind, "message": err.message})

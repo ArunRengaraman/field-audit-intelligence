@@ -80,7 +80,7 @@ def test_end_visit_idempotent(client, monkeypatch):
 
 
 def test_note_demo_unrecorded_returns_409_and_keeps_evidence(client, monkeypatch):
-    async def fake_note(visit_id, zone, text, kind, ctx):
+    async def fake_note(visit_id, zone, text, kind, ctx, retry_ids=None):
         unit = EvidenceUnit(id="N-1.1", type="note", text=text, zone=zone)
         ctx.store.add_evidence(visit_id, unit)
         return {"evidence": [unit], "probe": None, "ai_error": "x", "ai_error_kind": "not_recorded"}
@@ -93,7 +93,7 @@ def test_note_demo_unrecorded_returns_409_and_keeps_evidence(client, monkeypatch
 
 
 def test_note_llm_failure_returns_ai_error_200(client, monkeypatch):
-    async def fake_note(visit_id, zone, text, kind, ctx):
+    async def fake_note(visit_id, zone, text, kind, ctx, retry_ids=None):
         unit = EvidenceUnit(id="N-1.1", type="note", text=text, zone=zone)
         ctx.store.add_evidence(visit_id, unit)
         return {"evidence": [unit], "probe": None, "ai_error": "AI unavailable", "ai_error_kind": "api"}
@@ -261,3 +261,39 @@ def test_archive_errors_are_502_not_500(client, monkeypatch):
     monkeypatch.setattr(api, "list_reports", boom)
     r = client.get("/api/archive")
     assert r.status_code == 502 and "403" in r.json()["detail"]
+
+
+def test_franchisee_trail_needs_release_and_hides_internal_events(client, monkeypatch):
+    vid = _released(client, monkeypatch)
+    fid = client.ctx.store.list_findings(vid)[0]["id"]
+    client.ctx.store.log_event(vid, "validation", {"rejected": [{"reason": "fabricated quote"}]})
+    client.ctx.store.log_event(vid, "llm_call", {"stage": "assess"})
+    assert client.get(f"/api/findings/{fid}/trail?audience=franchisee").status_code == 409  # still a draft
+    client.ctx.store.decide_finding(fid, "confirmed", "medium", None)
+    client.ctx.store.log_event(vid, "decision", {"decision": "confirmed"}, finding_id=fid)
+    monkeypatch.setattr(api, "save_report", lambda *a, **k: (_ for _ in ()).throw(__import__("app.archive", fromlist=["x"]).ArchiveError("off")))
+    assert client.post(f"/api/visits/{vid}/sign", json={"consultant_name": "Sam"}).status_code == 200
+    t = client.get(f"/api/findings/{fid}/trail?audience=franchisee").json()
+    kinds = {e["kind"] for e in t["events"]}
+    assert "decision" in kinds and not kinds & {"validation", "llm_call"}
+    full = client.get(f"/api/findings/{fid}/trail").json()  # the consultant still sees everything
+    assert {"validation", "llm_call"} <= {e["kind"] for e in full["events"]}
+
+
+def test_franchisee_trail_hides_rejected_findings(client, monkeypatch):
+    vid = _released(client, monkeypatch)
+    fid = client.ctx.store.list_findings(vid)[0]["id"]
+    client.ctx.store.decide_finding(fid, "rejected", None, "not seen")
+    client.ctx.store.set_visit_status(vid, "signed")
+    client.ctx.store.set_visit_status(vid, "released")
+    assert client.get(f"/api/findings/{fid}/trail?audience=franchisee").status_code == 404
+
+
+def test_note_retry_route_reuses_evidence(client):
+    vid = _visit(client)
+    r1 = client.post(f"/api/visits/{vid}/notes", json={"zone": "clubhouse", "text": "Spilled soda by the register.", "kind": "note"})
+    ids = [e["id"] for e in (r1.json().get("evidence") or [])]
+    assert ids
+    client.post(f"/api/visits/{vid}/notes", json={"zone": "clubhouse", "text": "Spilled soda by the register.", "kind": "note",
+                                                  "retry_ids": ids})
+    assert len(client.ctx.store.list_evidence(vid)) == len(ids)

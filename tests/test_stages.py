@@ -43,7 +43,7 @@ class StubLLM:
         r = self.responses[kw["stage"]]
         if isinstance(r, list):
             r = r.pop(0)
-        if isinstance(r, Exception):
+        if isinstance(r, BaseException):
             raise r
         return r
 
@@ -426,3 +426,69 @@ async def test_star_only_reviews_count_but_are_not_sent_for_themes(tmp_path):
     assert ctx.store.get_review_snapshot(vid)["n_negative"] == 2
     (user,) = llm.users("themes")
     assert 'id="REV-2"' in user and 'id="REV-1"' not in user
+
+
+# ---- rough edges -------------------------------------------------------------
+
+async def test_cancelled_assessment_returns_visit_to_in_progress(tmp_path):
+    import asyncio
+    ctx = _ctx(tmp_path, StubLLM(assess=asyncio.CancelledError()))
+    vid = _visit(ctx)
+    _add_note(ctx, vid, "Spilled soda by the register.")
+    with pytest.raises(asyncio.CancelledError):
+        await run_assess(vid, ctx)
+    assert ctx.store.get_visit(vid)["status"] == "in_progress"
+
+
+def test_interrupted_assessments_are_recovered_on_start(tmp_path):
+    store = Store(tmp_path / "s.db")
+    loc = store.create_location("Wolf Creek Golf Club", "addr")
+    vid = store.create_visit(loc, "Dana", VISIT_DATE, "v1")
+    store.set_visit_status(vid, "assessing")
+    assert store.recover_interrupted() == [vid]
+    assert store.get_visit(vid)["status"] == "in_progress"
+    assert any(e["kind"] == "assessment_interrupted" for e in store.list_events(vid))
+
+
+async def test_reviews_finishing_after_the_visit_ended_still_get_linked(tmp_path):
+    from app.models import LinkResult, ThemeLink
+    llm = StubLLM(themes=ThemesResult(themes=[ReviewTheme(theme="Dirty floors", review_ids=["REV-1"], category="cleanliness")]),
+                  link=LinkResult(links=[ThemeLink(theme_index=0, link_type="corroborates", finding_id=1, rationale="Same area.")]))
+    ctx = _ctx(tmp_path, llm)
+    vid = _visit(ctx)
+    _add_note(ctx, vid, "Spilled soda by the register.")
+    ctx.store.set_visit_status(vid, "assessing")  # the visit ended before the reviews arrived
+    ctx.store.replace_draft_findings(vid, [{"status": "supported", "standard_id": "GLF-CLN-03", "severity": "high",
+                                            "reasoning": "r", "evidence": [{"evidence_id": "N-1.1", "quote": "Spilled soda"}],
+                                            "verify_on_site": False}])
+    ctx.store.set_visit_status(vid, "draft")
+    await run_previsit(vid, ctx)
+    (link,) = ctx.store.list_links(vid)
+    assert link["link_type"] == "corroborates"
+
+
+async def test_reviews_during_the_walk_do_not_trigger_linking(tmp_path):
+    llm = StubLLM(themes=ThemesResult(themes=[ReviewTheme(theme="Dirty floors", review_ids=["REV-1"], category="cleanliness")]))
+    ctx = _ctx(tmp_path, llm)
+    vid = _visit(ctx)
+    await run_previsit(vid, ctx)
+    assert llm.users("link") == []
+
+
+async def test_retrying_a_note_reuses_its_saved_evidence(tmp_path):
+    llm = StubLLM(note=[LLMError("api", "connection error"), _note_result()])
+    ctx = _ctx(tmp_path, llm)
+    vid = _visit(ctx)
+    first = await process_note(vid, "clubhouse", "Spilled soda by the register. Mat curled.", "note", ctx)
+    assert first["ai_error"] and len(ctx.store.list_evidence(vid)) == 2
+    ids = [e["id"] for e in first["evidence"]]
+    again = await process_note(vid, "clubhouse", "Spilled soda by the register. Mat curled.", "note", ctx, retry_ids=ids)
+    assert again["ai_error"] is None and [e["id"] for e in again["evidence"]] == ids
+    assert len(ctx.store.list_evidence(vid)) == 2
+
+
+async def test_retry_ids_must_be_this_visits_notes_in_that_zone(tmp_path):
+    ctx = _ctx(tmp_path, StubLLM(note=_note_result()))
+    vid = _visit(ctx)
+    with pytest.raises(ValueError):
+        await process_note(vid, "clubhouse", "x", "note", ctx, retry_ids=["N-9.1"])

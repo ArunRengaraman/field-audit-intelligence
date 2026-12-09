@@ -86,7 +86,7 @@ async def run_assess(visit_id: int, ctx: Ctx) -> dict:
     except LLMError as err:
         ctx.store.set_visit_status(visit_id, "in_progress")
         return {"error": err.message, "error_kind": err.kind}
-    except Exception:
+    except BaseException:  # includes a cancelled request, which would otherwise leave the visit stuck in "assessing"
         ctx.store.set_visit_status(visit_id, "in_progress")
         raise
 

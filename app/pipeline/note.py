@@ -57,9 +57,17 @@ def _merge_hedges(ctx: Ctx, visit_id: int, units: list[EvidenceUnit], llm_hedges
                 ctx.store.put_evidence(visit_id, u)
 
 
-async def process_note(visit_id: int, zone: str, text: str, kind: Literal["note", "photo"], ctx: Ctx) -> dict:
+async def process_note(visit_id: int, zone: str, text: str, kind: Literal["note", "photo"], ctx: Ctx,
+                       retry_ids: list[str] | None = None) -> dict:
+    """retry_ids: re-run the AI on evidence already saved by an earlier attempt, instead of saving the note again."""
     if zone not in ctx.registry.zones:
         raise ValueError(f"unknown zone {zone!r}")
+    if retry_ids:
+        saved = {u.id: u for u in ctx.store.list_evidence(visit_id)}
+        units = [saved.get(i) for i in retry_ids]
+        if any(u is None or u.zone != zone or u.type != kind for u in units):
+            raise ValueError("retry refers to evidence that is not this visit's note in this zone")
+        return await _run_note_ai(visit_id, zone, units, ctx)
     if kind == "note":
         units = segment_note(ctx.store.next_note_number(visit_id), text, zone)
     elif kind == "photo":
@@ -73,7 +81,11 @@ async def process_note(visit_id: int, zone: str, text: str, kind: Literal["note"
     # Evidence is saved before any AI call, so an AI failure never loses the consultant's input.
     for u in units:
         ctx.store.add_evidence(visit_id, u)
+    return await _run_note_ai(visit_id, zone, units, ctx)
 
+
+async def _run_note_ai(visit_id: int, zone: str, units: list, ctx: Ctx) -> dict:
+    out: dict = {"evidence": [], "probe": None, "ai_error": None, "ai_error_kind": None}
     system, version = load_prompt("note")
     try:
         result: NoteResult = await ctx.llm.call(
