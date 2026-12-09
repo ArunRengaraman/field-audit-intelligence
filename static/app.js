@@ -277,40 +277,62 @@ export function renderSetup(locations, config, ui = {}) {
   const locHtml = locs.length
     ? locs.map((l, i) => `<label class="loc-card">
         <input type="radio" name="location_id" value="${esc(l.id)}" ${i === 0 ? 'checked' : ''}>
-        <span><strong>${esc(l.name)}</strong><br><span class="small muted">${esc(l.address)}</span><br>
-        <span class="small muted">Brand: ${esc(l.brand)}${l.google_place_id ? ' · Google place resolved' : ' · Google place not yet resolved'}</span></span>
+        <span>
+          <span class="loc-name">${esc(l.name)}</span><br><span class="small muted">${esc(l.address)}</span>
+          <span class="loc-meta"><span class="chip chip-zone">${esc(l.brand)}</span>${l.google_place_id ? '<span class="chip chip-status">Google place linked</span>' : '<span class="chip">Google place not yet linked</span>'}</span>
+        </span>
       </label>`).join('')
     : '<p class="muted">No locations available.</p>';
   const today = new Date().toISOString().slice(0, 10);
   return `<section class="screen setup">
-    <h1>Start a visit</h1>
-    <p class="small"><a href="#/reports">Past reports</a></p>
-    <form data-form="start" class="card">
-      <fieldset>
-        <legend>Location</legend>
-        ${locHtml}
-      </fieldset>
-      <div class="field">
-        <label for="consultant-name">Consultant name</label>
-        <input id="consultant-name" name="consultant_name" required autocomplete="name" value="${esc(ui.name || '')}">
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">Brand standards audit</div>
+        <h1>Start a visit</h1>
+        <p class="subtitle">Walk the site zone by zone. The AI asks follow-up questions as you go, drafts findings at the end, and nothing reaches the franchisee until you sign.</p>
       </div>
-      <div class="field">
-        <label for="visit-date">Visit date</label>
-        <input id="visit-date" name="visit_date" type="date" value="${esc(today)}">
+    </header>
+    <div class="setup-grid">
+      <form data-form="start" class="card">
+        <div class="card-head"><h2>Visit details</h2></div>
+        <fieldset>
+          <legend>Location</legend>
+          ${locHtml}
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label for="consultant-name">Consultant name</label>
+            <input id="consultant-name" name="consultant_name" required autocomplete="name" placeholder="e.g. Dana Lee" value="${esc(ui.name || '')}">
+          </div>
+          <div class="field">
+            <label for="visit-date">Visit date</label>
+            <input id="visit-date" name="visit_date" type="date" value="${esc(today)}">
+          </div>
+        </div>
+        <p class="small muted">Last audit: none on record. The pre-visit brief (zones to cover and public review themes) opens beside the walk.</p>
+        ${ui.startError ? `<p class="error" role="alert">${esc(ui.startError)}</p>` : ''}
+        <button type="submit" class="btn btn-primary btn-lg" ${ui.busy || !locs.length ? 'disabled' : ''}>Start visit</button>
+      </form>
+      <div class="setup-side">
+        <div class="card sample-card">
+          <h2>Try the sample visit</h2>
+          <p class="small">Wolf Creek Golf Club with a scripted walk already in progress. End the visit, review the AI drafts and sign off.</p>
+          ${config && config.synthetic_available ? `<div class="field-inline">
+            <input type="checkbox" id="synthetic" ${ui.synthetic ? 'checked' : ''}>
+            <label for="synthetic" class="small">Use synthetic reviews (labelled)</label>
+          </div>` : ''}
+          ${ui.sampleError ? `<p class="error" role="alert">${esc(ui.sampleError)}</p>` : ''}
+          <button type="button" class="btn" data-act="sample" ${ui.busy ? 'disabled' : ''}>${ui.busy === 'sample' ? 'Loading…' : 'Load sample visit'}</button>
+        </div>
+        <div class="card">
+          <h2>How a visit works</h2>
+          <ol class="steps">
+            <li><strong>Walk</strong><span>Answer the checklist and add notes or photo descriptions per zone. Vague notes get a quick AI follow-up.</span></li>
+            <li><strong>Review &amp; sign</strong><span>The AI drafts findings that cite your evidence. You confirm, edit or reject each one.</span></li>
+            <li><strong>Franchisee report</strong><span>A corrective action plan with deadlines, saved to GitHub. <a href="#/reports">Past reports</a></span></li>
+          </ol>
+        </div>
       </div>
-      <p class="small muted">Last audit: none on record (POC). The pre-visit brief (zones to cover and public review themes) appears at the top of the walk screen.</p>
-      ${ui.startError ? `<p class="error" role="alert">${esc(ui.startError)}</p>` : ''}
-      <button type="submit" class="btn btn-primary" ${ui.busy || !locs.length ? 'disabled' : ''}>Start visit</button>
-    </form>
-    <div class="card">
-      <h2>Or try the sample visit</h2>
-      <p class="small">Loads Wolf Creek Golf Club with a scripted walk already in progress. You end the visit, review the drafts and sign off.</p>
-      ${config && config.synthetic_available ? `<div class="field-inline">
-        <input type="checkbox" id="synthetic" ${ui.synthetic ? 'checked' : ''}>
-        <label for="synthetic">Use synthetic reviews (labelled)</label>
-      </div>` : ''}
-      ${ui.sampleError ? `<p class="error" role="alert">${esc(ui.sampleError)}</p>` : ''}
-      <button type="button" class="btn" data-act="sample" ${ui.busy ? 'disabled' : ''}>${ui.busy === 'sample' ? 'Loading…' : 'Load sample visit'}</button>
     </div>
   </section>`;
 }
@@ -431,7 +453,7 @@ export function renderWalk(visit, ui) {
     const open = openProbesForZone(visit, z.key).length;
     const selected = zone && z.key === zone.key;
     return `<button type="button" role="tab" class="zone-tab ${selected ? 'is-active' : ''}" aria-selected="${selected}" data-act="zone" data-zone="${esc(z.key)}">
-      ${esc(z.label)}${z.has_input ? ' <span class="tick" aria-label="has input">✓</span>' : ''}${open ? ` <span class="dot" aria-label="${open} open questions">${open}</span>` : ''}
+      <span class="zone-name">${esc(z.label)}</span>${open ? `<span class="dot" aria-label="${open} open questions">${open}</span>` : ''}${z.has_input ? '<span class="tick" aria-label="has input">✓</span>' : ''}
     </button>`;
   }).join('');
 
@@ -470,40 +492,58 @@ export function renderWalk(visit, ui) {
         ${renderEvidenceList(zoneUnits)}
         ${closed.length ? `<h4 class="h-small">Answered questions</h4><ul class="closed-probes small">${closed.map((p) => `<li>${evId(p.evidence_id)} ${esc(p.question)} → <strong>${p.status === 'skipped' ? 'skipped' : esc(labelize(p.answer))}</strong></li>`).join('')}</ul>` : ''}
       </section>
-      <details class="review-lane" id="review-lane" ${ui.laneOpen === false ? '' : 'open'}>
-        <summary>Customers say (context only)${visit.reviews && visit.reviews.synthetic ? ` ${synthBadge()}` : ''}</summary>
-        <div id="lane-body">${renderReviewsBody(visit.reviews, { categories: cats })}</div>
-      </details>`;
+      `;
   }
+  const lane = zone ? `<details class="review-lane" id="review-lane" ${ui.laneOpen === false ? '' : 'open'}>
+        <summary>Customers say <span class="muted small">· context only</span>${visit.reviews && visit.reviews.synthetic ? ` ${synthBadge()}` : ''}</summary>
+        <div id="lane-body">${renderReviewsBody(visit.reviews, { categories: zoneCategories(zone) })}</div>
+      </details>` : '';
 
   const anyInput = zones.some((z) => z.has_input);
+  const covered = zones.filter((z) => z.has_input).length;
+  const endBtn = editable
+    ? `<button type="button" class="btn btn-primary btn-lg" data-act="end" ${ui.busy === 'end' ? 'disabled' : ''}>${ui.busy === 'end' ? 'Assessing… (this can take a minute)' : (ui.endMsg ? 'Retry end visit' : 'End visit &amp; draft findings')}</button>`
+    : `<a class="btn btn-primary btn-lg" href="#/review/${encodeURIComponent(visit.id)}">Go to review</a>`;
   return `<section class="screen walk">
     ${visitNav(visit.id, 'walk')}
-    <div class="walk-head">
-      <div><strong>${esc(loc.name)}</strong> <span class="muted">· Visit #${esc(visit.id)} · ${esc(visit.visit_date)}</span></div>
-      <div class="small"><span class="budget">Questions used ${esc(budget.used)}/${esc(budget.max)}</span> · <span class="chip">${esc(humanize(visit.status || ''))}</span></div>
-    </div>
-    <details class="brief" id="brief" ${anyInput ? '' : 'open'}>
-      <summary>Pre-visit brief</summary>
-      <div id="brief-body">${renderWalkBrief(visit)}</div>
-    </details>
-    <nav class="zone-tabs" role="tablist" aria-label="Zones">${tabs}</nav>
-    <div class="zone">${zoneHtml}</div>
-    <div class="end-bar">
-      ${ui.endMsg ? `<div class="banner banner-error" role="alert"><p>${esc(ui.endMsg)}</p></div>` : ''}
-      ${editable
-        ? `<button type="button" class="btn btn-primary" data-act="end" ${ui.busy === 'end' ? 'disabled' : ''}>${ui.busy === 'end' ? 'Assessing… (this can take a minute)' : (ui.endMsg ? 'Retry end visit' : 'End visit')}</button>`
-        : `<a class="btn" href="#/review/${encodeURIComponent(visit.id)}">Go to review</a>`}
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">Visit #${esc(visit.id)}</div>
+        <h1>${esc(loc.name)}</h1>
+        <div class="page-meta"><span>${esc(visit.visit_date)}</span><span class="sep">•</span><span>${esc(visit.consultant_name || '')}</span><span class="chip chip-status">${esc(humanize(visit.status || ''))}</span></div>
+      </div>
+      <div class="page-actions">${endBtn}</div>
+    </header>
+    ${ui.endMsg ? `<div class="banner banner-error" role="alert"><p>${esc(ui.endMsg)}</p></div>` : ''}
+    <div class="walk-grid">
+      <nav class="zone-tabs" role="tablist" aria-label="Zones">
+        <div class="h-small">Zones</div>
+        ${tabs}
+        <div class="zone-progress small muted">${esc(covered)} of ${esc(zones.length)} zones covered
+          <div class="progress" aria-hidden="true"><span style="width:${zones.length ? Math.round((covered / zones.length) * 100) : 0}%"></span></div>
+        </div>
+      </nav>
+      <div class="zone">${zoneHtml}</div>
+      <aside class="walk-side" aria-label="Visit context">
+        <div class="budget-card">
+          <div class="h-small">AI follow-up questions</div>
+          <div><span class="num budget">${esc(budget.used)}</span> <span class="muted">of ${esc(budget.max)} used</span></div>
+          <div class="progress" aria-hidden="true"><span style="width:${budget.max ? Math.round((budget.used / budget.max) * 100) : 0}%;background:var(--navy-600)"></span></div>
+        </div>
+        <details class="brief" id="brief" ${anyInput ? '' : 'open'}>
+          <summary>Pre-visit brief</summary>
+          <div id="brief-body">${renderWalkBrief(visit)}</div>
+        </details>
+        ${lane}
+      </aside>
     </div>
   </section>`;
 }
 
 function visitNav(visitId, current) {
   const id = encodeURIComponent(visitId);
-  const item = (key, label) => key === current
-    ? `<span aria-current="page">${label}</span>`
-    : `<a href="#/${key}/${id}">${label}</a>`;
-  return `<nav class="visit-nav no-print" aria-label="Visit">${item('walk', 'Walk')} › ${item('review', 'Review &amp; sign')} › ${item('report', 'Franchisee report')}</nav>`;
+  const item = (key, n, label) => `<li><a class="step" href="#/${key}/${id}"${key === current ? ' aria-current="page"' : ''}><span class="step-num">${n}</span>${label}</a></li>`;
+  return `<nav class="visit-nav no-print" aria-label="Visit steps"><ol class="stepper">${item('walk', 1, 'Walk')}${item('review', 2, 'Review &amp; sign')}${item('report', 3, 'Franchisee report')}</ol></nav>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -605,8 +645,13 @@ export function renderReview(visit, ui = {}) {
   const findings = visit.findings || [];
   const editable = status === 'draft';
   const head = `${visitNav(visit.id, 'review')}
-    <h1>Review &amp; sign-off</h1>
-    <p class="muted">${esc((visit.location || {}).name)} · Visit #${esc(visit.id)} · ${esc(visit.visit_date)} · Standards ${esc(visit.standards_version)}</p>`;
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">Visit #${esc(visit.id)} · ${esc((visit.location || {}).name)}</div>
+        <h1>Review &amp; sign-off</h1>
+        <div class="page-meta"><span>${esc(visit.visit_date)}</span><span class="sep">•</span><span>Standards ${esc(visit.standards_version)}</span><span class="chip chip-status">${esc(humanize(status || ''))}</span></div>
+      </div>
+    </header>`;
 
   if (status === 'in_progress' || status === 'assessing') {
     return `<section class="screen review">${head}
@@ -658,17 +703,32 @@ export function renderReview(visit, ui = {}) {
         ${ui.signError ? `<p class="error" role="alert">${esc(ui.signError)}</p>` : ''}
       </section>`;
 
+  const decided = findings.filter((f) => f.consultant_decision).length;
+  const tally = `<section class="card">
+      <h2>Progress</h2>
+      <div><span class="num" style="font-size:1.5rem;font-weight:700">${esc(decided)}</span> <span class="muted">of ${esc(findings.length)} findings decided</span></div>
+      <div class="progress" aria-hidden="true"><span style="width:${findings.length ? Math.round((decided / findings.length) * 100) : 0}%"></span></div>
+      <ul class="tally" style="margin-top:0.9rem">${[...groups.entries()].filter(([, l]) => l.length).map(([st, l]) => `<li>${esc(STATUS_LABEL[st] || humanize(st))}<strong>${l.length}</strong></li>`).join('')}</ul>
+    </section>`;
+
   return `<section class="screen review">${head}
-    ${editable && bulkIds.length ? `<div class="bulk card">
-      <p class="small">${esc(plural(bulkIds.length, 'low or medium finding'))} supported by evidence can be confirmed together. Critical findings must be confirmed individually.</p>
-      <button type="button" class="btn btn-primary" data-act="bulk" ${ui.busy === 'bulk' ? 'disabled' : ''}>Confirm ${bulkIds.length} eligible</button>
-      ${ui.bulkError ? `<p class="error small" role="alert">${esc(ui.bulkError)}</p>` : ''}
-    </div>` : ''}
-    ${groupHtml}
-    ${valHtml}
-    ${reviewsHtml}
-    ${disputeHtml}
-    ${signHtml}
+    <div class="review-grid">
+      <div class="review-main">
+        ${editable && bulkIds.length ? `<div class="bulk card">
+          <p class="small">${esc(plural(bulkIds.length, 'low or medium finding'))} supported by evidence can be confirmed together. Critical findings must be confirmed individually.</p>
+          <button type="button" class="btn btn-primary" data-act="bulk" ${ui.busy === 'bulk' ? 'disabled' : ''}>Confirm ${bulkIds.length} eligible</button>
+          ${ui.bulkError ? `<p class="error small" role="alert">${esc(ui.bulkError)}</p>` : ''}
+        </div>` : ''}
+        ${groupHtml}
+        ${disputeHtml}
+      </div>
+      <aside class="review-side" aria-label="Sign-off">
+        ${signHtml}
+        ${tally}
+        ${valHtml}
+        ${reviewsHtml}
+      </aside>
+    </div>
   </section>`;
 }
 
@@ -731,12 +791,13 @@ export function renderReport(report, ui = {}) {
        <div class="banner banner-info no-print" role="status"><p>Saved copy from GitHub${report.released_at ? `, released ${esc(fmtDateTime(report.released_at))}` : ''}. Disputes and the audit trail are only available while the visit is still on the live server. Reviewer names are removed in saved copies.</p></div>`
     : `${visitNav(ui.visitId, 'report')}${renderArchiveStatus(report.archive)}`;
 
-  return `<section class="screen report">
+  return `<section class="screen report"><div class="report-paper">
     ${nav}
-    <div class="report-tools no-print"><button type="button" class="btn" data-act="print">Print</button></div>
+    <div class="report-tools no-print"><button type="button" class="btn" data-act="print">Print / save as PDF</button></div>
     <header class="report-head card">
+      <div class="eyebrow">Franchisee report</div>
       <h1>Brand standards visit report</h1>
-      <p><strong>${esc(loc.name)}</strong><br><span class="muted">${esc(loc.address)}</span></p>
+      <p class="loc"><strong>${esc(loc.name)}</strong><br><span>${esc(loc.address)}</span></p>
       <dl class="meta-dl">
         <dt>Visit date</dt><dd>${esc(report.visit_date)}</dd>
         <dt>Consultant</dt><dd>${esc(report.consultant_name)}</dd>
@@ -746,9 +807,9 @@ export function renderReport(report, ui = {}) {
     <section class="card summary">
       <h2>Summary</h2>
       <ul class="counts">
-        ${['critical', 'high', 'medium', 'low'].map((k) => `<li class="count-${k}"><span class="num">${sevCount(k)}</span> ${humanize(k)}</li>`).join('')}
-        <li><span class="num">${sevCount('observations')}</span> Observations</li>
-        <li><span class="num">${sevCount('not_assessed')}</span> Not assessed</li>
+        ${['critical', 'high', 'medium', 'low'].map((k) => `<li class="count-${k}"><span class="num">${sevCount(k)}</span>${humanize(k)}</li>`).join('')}
+        <li><span class="num">${sevCount('observations')}</span>Observations</li>
+        <li><span class="num">${sevCount('not_assessed')}</span>Not assessed</li>
       </ul>
       <p>${esc(sentence)}</p>
     </section>
@@ -777,7 +838,7 @@ export function renderReport(report, ui = {}) {
       <p><strong>Every finding links to its audit trail.</strong></p>
       ${allFindings.length ? `<ul class="compact-list small">${allFindings.map((f) => `<li><a href="#/why/${encodeURIComponent(f.id)}">Why? #${esc(f.id)}</a> ${f.standard_id ? esc(f.standard_id) : 'No matching standard'}</li>`).join('')}</ul>` : ''}
     </footer>`}
-  </section>`;
+  </div></section>`;
 }
 
 /** Where the released report was kept on GitHub (or why it was not). */
@@ -797,12 +858,22 @@ export function renderReportList(data) {
     return m ? `${m[1]} ${m[2]}:${m[3]} UTC · ${m[4].split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} · visit ${m[5]}` : name;
   };
   return `<section class="screen reports">
-    <h1>Past reports</h1>
-    <p class="small muted">Released franchisee reports, kept on the <code>${esc(data.branch || 'reports')}</code> branch of ${esc(data.repo || 'the repository')} so they survive server restarts.</p>
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">Archive</div>
+        <h1>Past reports</h1>
+        <p class="subtitle">Released franchisee reports, kept on the <code>${esc(data.branch || 'reports')}</code> branch of ${esc(data.repo || 'the repository')} so they survive server restarts.</p>
+      </div>
+      <div class="page-actions"><a class="btn btn-primary" href="#/">New visit</a></div>
+    </header>
+    <div class="card flush">
     ${reports.length
-      ? `<ul class="report-list">${reports.map((r) => `<li><a href="#/reports/${encodeURIComponent(r.name)}">${esc(label(r.name))}</a></li>`).join('')}</ul>`
-      : '<p class="muted">No reports saved yet. Reports are saved when a visit is signed and released.</p>'}
-    <a class="btn" href="#/">Start a visit</a>
+      ? `<ul class="report-list">${reports.map((r) => {
+          const [when, ...rest] = label(r.name).split(' · ');
+          return `<li><a href="#/reports/${encodeURIComponent(r.name)}"><span><span class="rl-title">${esc(rest.join(' · ') || r.name)}</span><br><span class="rl-meta">Released ${esc(when)}</span></span><span class="rl-go">Open report →</span></a></li>`;
+        }).join('')}</ul>`
+      : '<p class="muted" style="padding:1.25rem 1.4rem">No reports saved yet. Reports are saved when a visit is signed and released.</p>'}
+    </div>
   </section>`;
 }
 
@@ -862,8 +933,14 @@ export function renderTrail(trail) {
   const disputes = trail.disputes || [];
   return `<section class="screen trail">
     <p class="no-print"><button type="button" class="btn btn-ghost" data-act="back">← Back</button></p>
-    <h1>Audit trail · Finding #${esc(f.id)}</h1>
-    <p class="small muted">Status: ${esc(STATUS_LABEL[f.status] || humanize(f.status || ''))}</p>
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">Audit trail</div>
+        <h1>Finding #${esc(f.id)}${std ? ` · ${esc(std.title)}` : ''}</h1>
+        <div class="page-meta"><span class="chip chip-status">${esc(STATUS_LABEL[f.status] || humanize(f.status || ''))}</span><span>Every step from evidence to decision</span></div>
+      </div>
+    </header>
+    <div class="trail-grid"><div class="trail-main">
     ${renderFindingCard(f, {}, { editable: false, showWhy: false })}
     <section class="card">
       <h2>Standard</h2>
@@ -879,10 +956,12 @@ export function renderTrail(trail) {
     ${probes.length ? `<section class="card"><h2>Questions asked</h2><ul>${probes.map((p) => `<li>${evId(p.evidence_id)} ${esc(p.question)} → <strong>${p.status === 'skipped' ? 'skipped' : p.status === 'open' ? 'unanswered' : esc(labelize(p.answer))}</strong><br><span class="small muted">Why asked: ${esc(p.why)}</span></li>`).join('')}</ul></section>` : ''}
     ${links.length ? `<section class="card"><h2>Public review links (context only)</h2><ul>${links.map((l) => `<li>${esc(l.wording || LINK_WORDING[l.link_type] || '')}${l.rationale ? `<br><span class="small muted">${esc(l.rationale)}</span>` : ''}</li>`).join('')}</ul></section>` : ''}
     ${disputes.length ? `<section class="card"><h2>Disputes</h2><ul>${disputes.map((d) => `<li><span class="small muted">${esc(fmtDateTime(d.created_at))}</span><blockquote>${esc(d.text)}</blockquote></li>`).join('')}</ul></section>` : ''}
-    <section class="card">
-      <h2>Events</h2>
+    </div>
+    <aside class="card trail-side">
+      <h2>Timeline</h2>
       ${events.length ? `<ol class="events">${events.map(renderEvent).join('')}</ol>` : '<p class="muted">No events recorded.</p>'}
-    </section>
+    </aside>
+    </div>
   </section>`;
 }
 
@@ -933,6 +1012,11 @@ async function router() {
   const parts = (location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean);
   const [name, id] = parts;
   window.scrollTo(0, 0);
+  const navKey = name === 'reports' ? 'reports' : !name ? 'home' : null;
+  document.querySelectorAll('.side-nav a').forEach((a) => {
+    if (a.dataset.nav === navKey) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
   try {
     if (!name) await showSetup(seq);
     else if (name === 'walk' && id) await showWalk(id, seq);

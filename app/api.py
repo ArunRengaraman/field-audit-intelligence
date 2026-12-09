@@ -332,6 +332,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     async def archive_report(visit_id: int) -> None:
         """Keep a copy of the released report on GitHub. A failure never undoes the release."""
+        if settings.demo_mode:  # a replayed sample with no keys is not a real audit
+            store.log_event(visit_id, "report_archived", {
+                "saved": False, "error": "demo mode: recorded sample visits are not saved to GitHub"})
+            return
         released_at = datetime.now(timezone.utc).isoformat()
         report = {**build_report(visit_id), "released_at": released_at}
         try:

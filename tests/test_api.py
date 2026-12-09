@@ -10,17 +10,26 @@ from app.llm import LLMError
 from app.models import EvidenceUnit
 
 
-@pytest.fixture
-def client(tmp_path, monkeypatch):
+def _make_client(tmp_path, monkeypatch, **overrides):
     async def no_previsit(visit_id, ctx):
         ctx.store.save_review_snapshot(visit_id, {"available": False, "statement": "x", "reason": "test"})
     monkeypatch.setattr(api, "run_previsit", no_previsit)
-    settings = replace(get_settings(load_env=False), db_path=tmp_path / "t.db", demo_mode=True, github_token=None,
-                       fixtures_dir=tmp_path / "fixtures")
-    app = api.create_app(settings)
+    base = dict(db_path=tmp_path / "t.db", demo_mode=True, github_token=None, fixtures_dir=tmp_path / "fixtures")
+    app = api.create_app(replace(get_settings(load_env=False), **{**base, **overrides}))
     c = TestClient(app)
     c.ctx = app.state.ctx
     return c
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    return _make_client(tmp_path, monkeypatch)
+
+
+@pytest.fixture
+def live_client(tmp_path, monkeypatch):
+    """Not demo mode: released reports are saved (save_report is stubbed in each test)."""
+    return _make_client(tmp_path, monkeypatch, demo_mode=False, anthropic_api_key="test")
 
 
 def _visit(c):
@@ -213,7 +222,8 @@ def _released(client, monkeypatch):
     return vid
 
 
-def test_sign_saves_report_to_github_and_report_shows_where(client, monkeypatch):
+def test_sign_saves_report_to_github_and_report_shows_where(live_client, monkeypatch):
+    client = live_client
     saved = []
 
     async def fake_save(report, filename, settings, transport=None):
@@ -229,7 +239,8 @@ def test_sign_saves_report_to_github_and_report_shows_where(client, monkeypatch)
     assert arch["saved"] is True and arch["url"].endswith(filename)
 
 
-def test_sign_still_releases_when_github_save_fails(client, monkeypatch):
+def test_sign_still_releases_when_github_save_fails(live_client, monkeypatch):
+    client = live_client
     from app.archive import ArchiveError
 
     async def failing(*a, **k):
@@ -297,3 +308,18 @@ def test_note_retry_route_reuses_evidence(client):
     client.post(f"/api/visits/{vid}/notes", json={"zone": "clubhouse", "text": "Spilled soda by the register.", "kind": "note",
                                                   "retry_ids": ids})
     assert len(client.ctx.store.list_evidence(vid)) == len(ids)
+
+
+def test_demo_mode_never_saves_reports_to_github(client, monkeypatch):
+    calls = []
+
+    async def fake_save(*a, **k):
+        calls.append(1)
+        return {"path": "p", "url": "u"}
+    monkeypatch.setattr(api, "save_report", fake_save)
+    client.ctx.settings = replace(client.ctx.settings, github_token="tok")  # demo_mode is on in this fixture
+    vid = _released(client, monkeypatch)
+    assert client.post(f"/api/visits/{vid}/sign", json={"consultant_name": "Sam"}).status_code == 200
+    assert calls == []
+    arch = client.get(f"/api/visits/{vid}/report").json()["archive"]
+    assert arch == {"saved": False, "error": "demo mode: recorded sample visits are not saved to GitHub"}

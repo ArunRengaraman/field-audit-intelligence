@@ -4,23 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Field Audit Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312355b'/%3E%3Cpath d='M10 24V8m0 1h11l-3 4 3 4H10' stroke='%2334d399' stroke-width='2.5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
-  <div id="demo-banner" class="demo-banner" hidden>Demo mode — replaying a recorded sample visit (no API keys)</div>
-  <header class="site-header">
-    <div class="brand">
-      <a href="#/" class="brand-name">Field Audit Intelligence</a>
-      <span class="brand-sub">Sample standards — not BroadPeak's real brand standards</span>
+  <div class="app-shell">
+    <aside class="sidebar no-print" aria-label="Application">
+      <a href="#/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#1d4d80"/><path d="M10 24V8m0 1h11l-3 4 3 4H10" stroke="#34d399" stroke-width="2.5" fill="none" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Field Audit</span>
+          <span class="brand-tag">Intelligence</span>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Main">
+        <a href="#/" data-nav="home">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          New visit
+        </a>
+        <a href="#/reports" data-nav="reports">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5z M12 3v3h3 M8 10h5 M8 13h5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+          Past reports
+        </a>
+      </nav>
+      <div class="side-foot">
+        <div id="demo-banner" class="env-pill" hidden>
+          <span class="env-dot" aria-hidden="true"></span> Demo mode · recorded sample, no API keys
+        </div>
+        <p>Sample standards — not BroadPeak's real brand standards.</p>
+      </div>
+    </aside>
+    <div class="main-col">
+      <main id="app" tabindex="-1" aria-live="polite">
+        <p class="muted">Loading…</p>
+      </main>
     </div>
-    <nav class="site-nav no-print" aria-label="Main">
-      <a href="#/">New visit</a>
-    </nav>
-  </header>
-  <main id="app" tabindex="-1" aria-live="polite">
-    <p class="muted">Loading…</p>
-  </main>
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <script type="module" src="/static/app.js"></script>
 </body>
