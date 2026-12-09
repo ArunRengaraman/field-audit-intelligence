@@ -179,7 +179,7 @@ async def test_live_calls_send_headers_and_record(tmp_path):
             assert json.loads(request.content) == {"textQuery": "Wolf Creek"}
             return httpx.Response(200, json=search)
         assert str(request.url) == "https://places.googleapis.com/v1/places/ChIJtest-wolf-creek"
-        assert request.headers["X-Goog-FieldMask"] == "id,displayName,rating,userRatingCount,reviews,googleMapsUri"
+        assert request.headers["X-Goog-FieldMask"] == "id,displayName,rating,userRatingCount,reviews,reviewSummary,googleMapsUri"
         return httpx.Response(200, json=details)
 
     s = _settings(tmp_path, key="test-key", record=True)

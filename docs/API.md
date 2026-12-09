@@ -38,6 +38,9 @@ All JSON. Errors: HTTP status + `{"detail": "<message>"}`. 409 = not allowed in 
  "statement": "<exact sample statement copy>",   // or the unavailable copy when available=false
  "n_returned": 5, "n_recent": 2, "n_negative": 1, "n_mixed": 0,
  "google_maps_uri": "https://maps.google.com/?cid=…",
+ "rating": 4.0, "user_rating_count": 382,
+ "summary": {"text": "People say…", "disclosure": "Summarized with Gemini",   // Google's AI review summary, display only; null if none
+             "reviews_uri": "https://www.google.com/maps/…", "flag_uri": "https://www.google.com/local/content/rap/report?…"},
  "reviews": [{"id": "REV-1", "rating": 2, "text": "…", "publish_time": "2026-10-03T…Z", "author": "Jane D.", "author_uri": "…", "recent": true, "bucket": "negative|mixed|other"}],
  "themes": [{"index": 0, "theme": "Slow check-in at the pro shop", "review_ids": ["REV-1","REV-3"], "category": "operating_procedures", "recurring": true}],
  "links": [{"theme_index": 0, "link_type": "corroborates|related_category|no_matching_finding", "finding_id": 12 | null, "wording": "<fixed link copy>", "rationale": "…"}]

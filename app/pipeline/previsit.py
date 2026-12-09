@@ -35,11 +35,23 @@ def enforce_theme_rules(themes: ThemesResult, known_ids: set[str], categories: l
     return out
 
 
+def review_summary(details: dict) -> dict | None:
+    """Google's AI summary of the place's reviews. Shown as-is with Google's disclosure; never used
+    as evidence or to make themes (it has no dates or ratings per review)."""
+    s = details.get("reviewSummary") or {}
+    text = (s.get("text") or {}).get("text")
+    if not text:
+        return None
+    return {"text": text, "disclosure": (s.get("disclosureText") or {}).get("text") or "Summarized with Gemini",
+            "reviews_uri": s.get("reviewsUri"), "flag_uri": s.get("flagContentUri")}
+
+
 def _unavailable(reason: str, place_id: str | None) -> dict:
     return {
         "available": False, "synthetic": False, "fetched_at": _now(), "place_id": place_id,
         "google_maps_uri": None, "reason": reason, "n_returned": 0, "n_recent": 0, "n_negative": 0,
         "n_mixed": 0, "statement": unavailable_statement(reason), "reviews": [],
+        "rating": None, "user_rating_count": None, "summary": None,
     }
 
 
@@ -67,6 +79,9 @@ async def _fetch(visit: dict, ctx: Ctx) -> tuple[dict, list[Review], object]:
         "n_negative": len(f.negative),
         "n_mixed": len(f.mixed),
         "statement": sample_statement(f),
+        "rating": details.get("rating"),
+        "user_rating_count": details.get("userRatingCount"),
+        "summary": review_summary(details),
         "reviews": [
             {**r.model_dump(mode="json"), "recent": r.id in recent,
              "bucket": "negative" if r.id in negative else "mixed" if r.id in mixed else "other"}

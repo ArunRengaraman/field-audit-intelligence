@@ -14,7 +14,7 @@ from app.config import Settings, get_settings
 SEARCH_URL = "https://places.googleapis.com/v1/places:searchText"
 DETAILS_URL = "https://places.googleapis.com/v1/places/{place_id}"
 SEARCH_FIELDS = "places.id,places.displayName,places.formattedAddress"
-DETAILS_FIELDS = "id,displayName,rating,userRatingCount,reviews,googleMapsUri"
+DETAILS_FIELDS = "id,displayName,rating,userRatingCount,reviews,reviewSummary,googleMapsUri"
 TIMEOUT_S = 10.0
 
 WOLF_CREEK_QUERY = "Wolf Creek Golf Club, 3000 Union Rd SW, Atlanta, GA 30331"

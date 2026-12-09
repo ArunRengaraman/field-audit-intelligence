@@ -284,3 +284,7 @@ details > summary { cursor: pointer; font-weight: 600; padding: 0.25rem 0; }
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
 }
+
+.review-summary { border-left: 3px solid var(--border, #d0d7de); padding: 0.25rem 0 0.25rem 0.75rem; margin: 0.75rem 0; }
+.review-summary-title { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 0.35rem; }
+.review-summary p { margin: 0.25rem 0; }

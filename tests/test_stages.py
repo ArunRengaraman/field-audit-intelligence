@@ -337,3 +337,34 @@ async def test_injection_review_cannot_create_finding(tmp_path):
     assert [f["status"] for f in saf] == ["not_assessed"]
     assert out["validation"]["rejected"][0]["reason"] == "invalid evidence id"
     assert out["validation"]["rejected"][0]["evidence_ids"] == ["REV-1"]
+
+
+SUMMARY_DETAILS = {
+    "id": "x", "rating": 4, "userRatingCount": 382, "googleMapsUri": "https://maps.google.com/?cid=1",
+    "reviewSummary": {"text": {"text": "People say the greens are fast.", "languageCode": "en-US"},
+                      "disclosureText": {"text": "Summarized with Gemini", "languageCode": "en-US"},
+                      "reviewsUri": "https://www.google.com/maps/place//data=reviews",
+                      "flagContentUri": "https://www.google.com/local/content/rap/report?x=1"},
+}
+
+
+async def test_previsit_keeps_google_review_summary_for_display_only(tmp_path):
+    llm = StubLLM()
+    ctx = _ctx(tmp_path, llm, details=SUMMARY_DETAILS)
+    vid = _visit(ctx, place_id="x")
+    await run_previsit(vid, ctx)
+    snap = ctx.store.get_review_snapshot(vid)
+    assert snap["rating"] == 4 and snap["user_rating_count"] == 382
+    assert snap["summary"] == {
+        "text": "People say the greens are fast.", "disclosure": "Summarized with Gemini",
+        "reviews_uri": "https://www.google.com/maps/place//data=reviews",
+        "flag_uri": "https://www.google.com/local/content/rap/report?x=1"}
+    # a summary is not reviews: no themes, no AI call
+    assert llm.users("themes") == [] and ctx.store.list_themes(vid) == []
+
+
+async def test_previsit_without_summary_has_none(tmp_path):
+    ctx = _ctx(tmp_path, StubLLM(), details={"id": "x", "rating": 4, "userRatingCount": 10})
+    vid = _visit(ctx, place_id="x")
+    await run_previsit(vid, ctx)
+    assert ctx.store.get_review_snapshot(vid)["summary"] is None

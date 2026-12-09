@@ -205,6 +205,27 @@ function renderTheme(theme, rv, opts) {
  * Render a reviews block.
  * opts.categories: Set of categories to filter themes by (null = all themes).
  */
+/** Google's rating plus its AI review summary, shown as Google provides it (display only, never evidence). */
+export function renderGoogleSummary(rv) {
+  let html = '';
+  if (rv.rating != null) {
+    const n = rv.user_rating_count;
+    html += `<p class="small"><strong>${esc(Number(rv.rating).toFixed(1))} ★</strong> on Google${n != null ? ` from ${esc(plural(n, 'rating'))}` : ''}</p>`;
+  }
+  const s = rv.summary;
+  if (s && s.text) {
+    html += `<section class="review-summary" aria-label="Review summary">
+      <h3 class="review-summary-title">Review summary</h3>
+      <p>${esc(s.text)}</p>
+      <p class="small muted">${esc(s.disclosure || 'Summarized with Gemini')} · context only, not evidence</p>
+      <p class="small">${s.reviews_uri ? `<a href="${safeUrl(s.reviews_uri)}" target="_blank" rel="noopener noreferrer">Read all reviews on Google Maps</a>` : ''}${s.flag_uri ? ` · <a href="${safeUrl(s.flag_uri)}" target="_blank" rel="noopener noreferrer">Report this summary</a>` : ''}</p>
+    </section>`;
+  } else if (rv.google_maps_uri && !rv.n_returned) {
+    html += `<p class="small"><a href="${safeUrl(rv.google_maps_uri)}" target="_blank" rel="noopener noreferrer">Read reviews on Google Maps</a></p>`;
+  }
+  return html;
+}
+
 export function renderReviewsBody(rv, opts = {}) {
   if (!rv || rv.available === null || rv.available === undefined) {
     return '<p class="muted">Fetching public reviews… (this does not block the visit)</p>';
@@ -213,6 +234,7 @@ export function renderReviewsBody(rv, opts = {}) {
   if (rv.synthetic) html += `<p>${synthBadge()} <span class="small muted">These reviews are fabricated for the demo and are clearly labelled.</span></p>`;
   html += `<p class="statement">${esc(rv.statement)}</p>`;
   if (rv.available === false) return html;
+  html += renderGoogleSummary(rv);
   const all = Array.isArray(rv.themes) ? rv.themes : [];
   const themes = opts.categories ? all.filter((t) => opts.categories.has(t.category)) : all;
   if (themes.length) {

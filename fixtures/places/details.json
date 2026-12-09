@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T23:08:19.675942+00:00",
+  "fetched_at": "2026-12-09T14:25:18.074584+00:00",
   "id": "ChIJidBnzN4f9YgR1h0vjjRg_10",
   "rating": 4,
   "googleMapsUri": "https://maps.google.com/?cid=6773238143428533718&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
@@ -7,5 +7,17 @@
   "displayName": {
     "text": "Wolf Creek Golf Club",
     "languageCode": "en"
+  },
+  "reviewSummary": {
+    "text": {
+      "text": "People say this golf course is beautiful and challenging, with well-maintained fairways and greens, and a variety of holes. They also highlight the friendly and helpful staff, and the good value for the money.\n\nSome reviews mention the greens can be temporary.",
+      "languageCode": "en-US"
+    },
+    "flagContentUri": "https://www.google.com/local/content/rap/report?postId=5%401:CAIQACodChtyc19oOjhmcTdzdFFyWERnVmRBVms3dmJOdkE%7CCAIQACorChtyc19oOjhmcTdzdFFyWERnVmRBVms3dmJOdkESDAjqtYzXBhDg3famAg&d=17924085&t=8",
+    "disclosureText": {
+      "text": "Summarized with Gemini",
+      "languageCode": "en-US"
+    },
+    "reviewsUri": "https://www.google.com/maps/place//data=!4m4!3m3!1s0x88f51fdecc67d089:0x5dff60348e2f1dd6!9m1!1b1"
   }
 }
