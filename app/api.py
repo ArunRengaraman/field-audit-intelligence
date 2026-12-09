@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from .archive import ArchiveError, get_report, list_reports, report_filename, save_report
 from .config import ROOT, Settings, get_settings
 from .llm import LLM, LLMError
 from .models import SEVERITY_ORDER
@@ -321,12 +322,45 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise HTTPException(409, str(err))
         except LLMError as err:
             raise llm_http_error(err)
+        await archive_report(visit_id)
         return visit_out(visit_id)
+
+    async def archive_report(visit_id: int) -> None:
+        """Keep a copy of the released report on GitHub. A failure never undoes the release."""
+        released_at = datetime.now(timezone.utc).isoformat()
+        report = {**build_report(visit_id), "released_at": released_at}
+        try:
+            out = await save_report(report, report_filename(report, visit_id, released_at), settings)
+            store.log_event(visit_id, "report_archived", {"saved": True, **out})
+        except ArchiveError as err:
+            store.log_event(visit_id, "report_archived", {"saved": False, "error": err.reason})
+
+    def archive_status(visit_id: int) -> dict | None:
+        events = [e for e in store.list_events(visit_id) if e["kind"] == "report_archived"]
+        return events[-1]["payload"] if events else None
 
     @app.get("/api/visits/{visit_id}/report")
     def report(visit_id: int):
         v = visit_or_404(visit_id)
         require_status(v, "released", action="view the franchisee report")
+        return {**build_report(visit_id), "archive": archive_status(visit_id)}
+
+    @app.get("/api/archive")
+    async def archive_list():
+        try:
+            return {"repo": settings.github_repo, "branch": settings.github_reports_branch,
+                    "reports": await list_reports(settings)}
+        except ArchiveError as err:
+            raise HTTPException(502, err.reason)
+
+    @app.get("/api/archive/{name}")
+    async def archive_get(name: str):
+        try:
+            return await get_report(name, settings)
+        except ArchiveError as err:
+            raise HTTPException(404 if err.reason in ("report not found", "invalid report file name") else 502, err.reason)
+
+    def build_report(visit_id: int) -> dict:
         out = visit_out(visit_id)
         fs = out["findings"]
         actions = [f for f in fs if f["consultant_decision"] in ("confirmed", "edited")

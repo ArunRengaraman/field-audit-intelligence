@@ -39,6 +39,7 @@ The Google key needs **Places API (New)** enabled. `DEMO_MODE` defaults to off w
 - `DAILY_AI_CALL_LIMIT=200`: once a day's live calls are used up, the app says so (HTTP 429) instead of spending more. At about $0.003 per call, that caps AI spend near $0.60 a day.
 - Notes are limited to 2,000 characters.
 - On the free plan, the service sleeps when idle (the first visit takes about a minute to wake), and its SQLite data resets on each restart.
+- **Released reports are kept on GitHub.** With `GITHUB_TOKEN` set (a fine-grained token for this repository with *Contents: read and write*), each released franchisee report is committed as JSON to `reports/` on the `reports` branch. Render deploys only from `main`, so saving never restarts the app. **Past reports** (`#/reports`) lists and opens them after any restart. The repository is public, so saved copies drop reviewer names. Visits still in progress are not saved.
 
 ## Demo walkthrough
 

@@ -1,5 +1,5 @@
 // Field Audit Intelligence — single-page front end (vanilla JS, no build step).
-// Routes: #/  #/walk/{id}  #/review/{id}  #/report/{id}  #/trail/{findingId}
+// Routes: #/  #/walk/{id}  #/review/{id}  #/report/{id}  #/trail/{findingId}  #/reports  #/reports/{file}
 // Every piece of server text goes through esc() before it touches innerHTML.
 
 // ---------------------------------------------------------------------------
@@ -283,6 +283,7 @@ export function renderSetup(locations, config, ui = {}) {
   const today = new Date().toISOString().slice(0, 10);
   return `<section class="screen setup">
     <h1>Start a visit</h1>
+    <p class="small"><a href="#/reports">Past reports</a></p>
     <form data-form="start" class="card">
       <fieldset>
         <legend>Location</legend>
@@ -707,7 +708,7 @@ function renderActionCard(f, ui) {
       <dt>Due</dt><dd>${d ? `<strong>${esc(d.due)}</strong>${d.contain_by ? ` · contain by <strong>${esc(d.contain_by)}</strong>` : ''}<br><span class="small muted">Rule: ${esc(d.rule)}</span>` : 'No deadline set'}</dd>
     </dl>
     ${f.consultant_decision === 'edited' ? `<p class="small muted">Severity set by the consultant${f.decision_reason ? `: ${esc(f.decision_reason)}` : ''}.</p>` : ''}
-    <div class="card-foot">${dispute} <a class="small" href="#/trail/${encodeURIComponent(f.id)}">Why?</a></div>
+    ${ui.archived ? '' : `<div class="card-foot">${dispute} <a class="small" href="#/trail/${encodeURIComponent(f.id)}">Why?</a></div>`}
   </article>`;
 }
 
@@ -723,9 +724,14 @@ export function renderReport(report, ui = {}) {
     ? `This visit found ${plural(scored, 'item')} needing corrective action${sevCount('critical') ? `, including ${plural(sevCount('critical'), 'critical item')}` : ''}. ${plural(sevCount('observations'), 'observation')} ${sevCount('observations') === 1 ? 'is' : 'are'} noted but not scored.`
     : `No corrective actions from this visit. ${plural(sevCount('observations'), 'observation')} noted but not scored.`;
   const allFindings = [...actions, ...observations, ...notAssessed];
+  const why = (f, label = 'Why?') => (ui.archived ? '' : `<a href="#/trail/${encodeURIComponent(f.id)}">${label}</a>`);
+  const nav = ui.archived
+    ? `<nav class="visit-nav no-print" aria-label="Reports"><a href="#/reports">← Past reports</a></nav>
+       <div class="banner banner-info no-print" role="status"><p>Saved copy from GitHub${report.released_at ? `, released ${esc(fmtDateTime(report.released_at))}` : ''}. Disputes and the audit trail are only available while the visit is still on the live server. Reviewer names are removed in saved copies.</p></div>`
+    : `${visitNav(ui.visitId, 'report')}${renderArchiveStatus(report.archive)}`;
 
   return `<section class="screen report">
-    ${visitNav(ui.visitId, 'report')}
+    ${nav}
     <div class="report-tools no-print"><button type="button" class="btn" data-act="print">Print</button></div>
     <header class="report-head card">
       <h1>Brand standards visit report</h1>
@@ -755,21 +761,47 @@ export function renderReport(report, ui = {}) {
       ${observations.length ? observations.map((f) => `<article class="obs-card">
           <div class="finding-title">${findingTitle(f)}</div>
           ${renderEvidenceQuotes(f.evidence)}
-          <p class="small"><a href="#/trail/${encodeURIComponent(f.id)}">Why?</a></p>
+          <p class="small">${why(f)}</p>
         </article>`).join('') : '<p class="muted">None.</p>'}
     </section>
     <section>
       <h2>Not assessed</h2>
-      ${notAssessed.length ? `<ul class="compact-list small">${notAssessed.map((f) => `<li>${f.standard_id ? evId(f.standard_id) + ' ' : ''}${esc(f.standard_title || 'Unspecified')} <a href="#/trail/${encodeURIComponent(f.id)}">Why?</a></li>`).join('')}</ul>` : '<p class="muted">None.</p>'}
+      ${notAssessed.length ? `<ul class="compact-list small">${notAssessed.map((f) => `<li>${f.standard_id ? evId(f.standard_id) + ' ' : ''}${esc(f.standard_title || 'Unspecified')} ${why(f)}</li>`).join('')}</ul>` : '<p class="muted">None.</p>'}
     </section>
     <section class="card sentiment">
       <h2>Public sentiment (context only)</h2>
       ${renderReviewsBody(report.reviews, { categories: null })}
     </section>
-    <footer class="report-foot">
+    ${ui.archived ? '' : `<footer class="report-foot">
       <p><strong>Every finding links to its audit trail.</strong></p>
       ${allFindings.length ? `<ul class="compact-list small">${allFindings.map((f) => `<li><a href="#/trail/${encodeURIComponent(f.id)}">Why? #${esc(f.id)}</a> ${f.standard_id ? esc(f.standard_id) : 'No matching standard'}</li>`).join('')}</ul>` : ''}
-    </footer>
+    </footer>`}
+  </section>`;
+}
+
+/** Where the released report was kept on GitHub (or why it was not). */
+export function renderArchiveStatus(a) {
+  if (!a) return '';
+  if (a.saved) {
+    return `<p class="small archive-status no-print">Saved to GitHub${a.url ? `: <a href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.path || 'view file')}</a>` : ''} · <a href="#/reports">Past reports</a></p>`;
+  }
+  return `<p class="small muted archive-status no-print">Not saved to GitHub (${esc(a.error || 'unknown error')}). This report is kept only until the server restarts.</p>`;
+}
+
+/** List of reports saved on GitHub, newest first. */
+export function renderReportList(data) {
+  const reports = (data && data.reports) || [];
+  const label = (name) => {
+    const m = /^(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})\d{2}Z-(.+)-visit-(\d+)\.json$/.exec(name);
+    return m ? `${m[1]} ${m[2]}:${m[3]} UTC · ${m[4].split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')} · visit ${m[5]}` : name;
+  };
+  return `<section class="screen reports">
+    <h1>Past reports</h1>
+    <p class="small muted">Released franchisee reports, kept on the <code>${esc(data.branch || 'reports')}</code> branch of ${esc(data.repo || 'the repository')} so they survive server restarts.</p>
+    ${reports.length
+      ? `<ul class="report-list">${reports.map((r) => `<li><a href="#/reports/${encodeURIComponent(r.name)}">${esc(label(r.name))}</a></li>`).join('')}</ul>`
+      : '<p class="muted">No reports saved yet. Reports are saved when a visit is signed and released.</p>'}
+    <a class="btn" href="#/">Start a visit</a>
   </section>`;
 }
 
@@ -906,6 +938,8 @@ async function router() {
     else if (name === 'review' && id) await showReview(id, seq);
     else if (name === 'report' && id) await showReport(id, seq);
     else if (name === 'trail' && id) await showTrail(id, seq);
+    else if (name === 'reports' && id) await showSavedReport(decodeURIComponent(id), seq);
+    else if (name === 'reports') await showReportList(seq);
     else render('<section class="screen"><p>Page not found.</p><a class="btn" href="#/">Home</a></section>');
   } catch (err) {
     if (seq === routeSeq) renderFatal(err);
@@ -1201,6 +1235,20 @@ async function showReview(id, seq) {
 function focusFirst(selector) {
   const el = document.querySelector(selector);
   if (el) el.focus();
+}
+
+// ---- saved reports (GitHub) ----
+async function showReportList(seq) {
+  const data = await api('/api/archive');
+  if (seq !== routeSeq) return;
+  render(renderReportList(data));
+}
+
+async function showSavedReport(name, seq) {
+  const report = await api(`/api/archive/${encodeURIComponent(name)}`);
+  if (seq !== routeSeq) return;
+  render(renderReport(report, { archived: true }));
+  handlers.print = () => window.print();
 }
 
 // ---- report ----

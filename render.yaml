@@ -25,3 +25,6 @@ services:
       # Real, dated reviews (Google's Places API returns none for these places). Optional.
       - key: SERPAPI_API_KEY
         sync: false
+      # Saves released reports to the repo's `reports` branch (Contents: read and write). Optional.
+      - key: GITHUB_TOKEN
+        sync: false

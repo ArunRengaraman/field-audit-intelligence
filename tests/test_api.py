@@ -15,7 +15,7 @@ def client(tmp_path, monkeypatch):
     async def no_previsit(visit_id, ctx):
         ctx.store.save_review_snapshot(visit_id, {"available": False, "statement": "x", "reason": "test"})
     monkeypatch.setattr(api, "run_previsit", no_previsit)
-    settings = replace(get_settings(load_env=False), db_path=tmp_path / "t.db", demo_mode=True,
+    settings = replace(get_settings(load_env=False), db_path=tmp_path / "t.db", demo_mode=True, github_token=None,
                        fixtures_dir=tmp_path / "fixtures")
     app = api.create_app(settings)
     c = TestClient(app)
@@ -201,3 +201,63 @@ def test_page_and_static_files_are_revalidated(client):
     for path in ("/", "/static/app.js", "/static/styles.css"):
         r = client.get(path)
         assert r.status_code == 200 and r.headers.get("cache-control") == "no-cache", path
+
+
+def _released(client, monkeypatch):
+    async def fake_sign_off(visit_id, name, ctx):
+        ctx.store.set_visit_status(visit_id, "signed")
+        ctx.store.set_visit_status(visit_id, "released")
+    monkeypatch.setattr(api, "sign_off", fake_sign_off)
+    vid = _visit(client)
+    _draft_with_findings(client, vid, [_f()])
+    return vid
+
+
+def test_sign_saves_report_to_github_and_report_shows_where(client, monkeypatch):
+    saved = []
+
+    async def fake_save(report, filename, settings, transport=None):
+        saved.append((report, filename))
+        return {"path": f"reports/{filename}", "url": f"https://github.com/x/blob/reports/reports/{filename}"}
+    monkeypatch.setattr(api, "save_report", fake_save)
+    vid = _released(client, monkeypatch)
+    assert client.post(f"/api/visits/{vid}/sign", json={"consultant_name": "Sam"}).status_code == 200
+    ((report, filename),) = saved
+    assert filename.endswith(f"-wolf-creek-golf-club-visit-{vid}.json") and report["visit_date"] == "2026-12-08"
+    assert report["released_at"]
+    arch = client.get(f"/api/visits/{vid}/report").json()["archive"]
+    assert arch["saved"] is True and arch["url"].endswith(filename)
+
+
+def test_sign_still_releases_when_github_save_fails(client, monkeypatch):
+    from app.archive import ArchiveError
+
+    async def failing(*a, **k):
+        raise ArchiveError("no GITHUB_TOKEN set, so the report was not saved to GitHub")
+    monkeypatch.setattr(api, "save_report", failing)
+    vid = _released(client, monkeypatch)
+    assert client.post(f"/api/visits/{vid}/sign", json={"consultant_name": "Sam"}).status_code == 200
+    arch = client.get(f"/api/visits/{vid}/report").json()["archive"]
+    assert arch == {"saved": False, "error": "no GITHUB_TOKEN set, so the report was not saved to GitHub"}
+
+
+def test_archive_list_and_open(client, monkeypatch):
+    async def fake_list(settings, transport=None):
+        return [{"name": "2026-12-09T1Z-a-visit-1.json"}]
+
+    async def fake_get(name, settings, transport=None):
+        return {"visit_date": "2026-12-09", "name_seen": name}
+    monkeypatch.setattr(api, "list_reports", fake_list)
+    monkeypatch.setattr(api, "get_report", fake_get)
+    assert client.get("/api/archive").json()["reports"] == [{"name": "2026-12-09T1Z-a-visit-1.json"}]
+    assert client.get("/api/archive/2026-12-09T1Z-a-visit-1.json").json()["name_seen"] == "2026-12-09T1Z-a-visit-1.json"
+
+
+def test_archive_errors_are_502_not_500(client, monkeypatch):
+    from app.archive import ArchiveError
+
+    async def boom(*a, **k):
+        raise ArchiveError("GitHub listing failed (HTTP 403)")
+    monkeypatch.setattr(api, "list_reports", boom)
+    r = client.get("/api/archive")
+    assert r.status_code == 502 and "403" in r.json()["detail"]

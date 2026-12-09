@@ -292,3 +292,6 @@ details > summary { cursor: pointer; font-weight: 600; padding: 0.25rem 0; }
 .all-reviews { margin-top: 0.75rem; }
 .all-reviews > summary { cursor: pointer; font-weight: 600; }
 .all-reviews .cited { max-height: 32rem; overflow-y: auto; }
+
+.report-list { list-style: none; padding: 0; }
+.report-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border, #ddd); }

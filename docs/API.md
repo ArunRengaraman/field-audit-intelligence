@@ -61,7 +61,9 @@ All JSON. Errors: HTTP status + `{"detail": "<message>"}`. 409 = not allowed in 
 | `POST /api/findings/{id}/decision` | `{decision, severity_final?, reason?}` | `Finding`; 422 if reason missing for edited/rejected |
 | `POST /api/visits/{id}/bulk-confirm` | `{finding_ids: [int]}` | `Visit`; 409 if any id not bulk-eligible |
 | `POST /api/visits/{id}/sign` | `{consultant_name}` | `Visit` (status `released`); 409 with reason if blocked |
-| `GET /api/visits/{id}/report` | | `Report` (below); 409 unless released |
+| `GET /api/visits/{id}/report` | | `Report` (below) plus `archive`: `{saved, path, url}` or `{saved: false, error}`; 409 unless released |
+| `GET /api/archive` | | `{repo, branch, reports: [{name}]}`: reports saved on GitHub, newest first; 502 if GitHub fails |
+| `GET /api/archive/{name}` | | the saved `Report` JSON (with `released_at`, reviewer names removed); 404 if missing |
 | `POST /api/findings/{id}/dispute` | `{text}` | `{ok: true}`; 409 unless released |
 | `GET /api/findings/{id}/trail` | | `Trail` (below) |
 | `POST /api/demo/sample-visit` | `{synthetic_reviews?: bool}` | `{visit_id}` |
